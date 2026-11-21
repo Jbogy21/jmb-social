@@ -2,7 +2,7 @@ import Link from "next/link";
 import GlowField from "./GlowField";
 import HeroClips from "./HeroClips";
 import ScrollCue from "./ScrollCue";
-import { serviceFamilies, cadenceLabel, heroClips, wheelersReelsTotal } from "@/lib/data";
+import { serviceFamilies, cadenceLabel, heroClips, wheelersReelsTotal, firstProjectsOffer, siteConfig } from "@/lib/data";
 
 const delay = (ms: number) => ({ animationDelay: `calc(var(--intro-delay, 0s) + ${ms}ms)` });
 
@@ -20,9 +20,10 @@ const priceRows = [
   { title: "Ads", detail: "Meta Ads (Facebook & Instagram)", name: "Meta Ads (Facebook & Instagram)" },
 ];
 
+// The creative side first, then the local-business side, with the Wheelers Reels as its proof.
 const features = [
-  "Real work for real local businesses",
-  "Fast, mobile-first websites",
+  "Creative direction, PR & photography",
+  "Websites, content & ads for local businesses",
   `Reels with ${wheelersReelsTotal} combined views`,
   "Starting prices shown up front",
   "You deal with me directly",
@@ -30,6 +31,32 @@ const features = [
 
 // The first screen: who JMB Social is, in one calm frame. The "this or that" choice
 // follows as soon as you scroll.
+// Creative first (the first-projects price already exists in the offer), then the local-business
+// starting prices straight from the price list. Nothing here is a new or invented price.
+const heroPriceRows = [
+  firstProjectsOffer.price
+    ? {
+        title: "Creative",
+        detail: "Portfolio, launch page or press kit",
+        price: firstProjectsOffer.price,
+        cadence: "one-off",
+        prefix: "Flat",
+      }
+    : null,
+  ...priceRows.map((row) => {
+    const variant = findVariant(row.name);
+    return variant
+      ? {
+          title: row.title,
+          detail: row.detail,
+          price: variant.price,
+          cadence: cadenceLabel[variant.cadence],
+          prefix: "From",
+        }
+      : null;
+  }),
+].filter((row): row is NonNullable<typeof row> => Boolean(row));
+
 export default function HomeHero() {
   return (
     <section className="relative isolate -mt-[81px] flex min-h-[calc(100svh-3.1rem)] flex-col overflow-hidden bg-[#1a2013] pt-[81px] text-cream md:-mt-[97px] md:min-h-[calc(100svh-2.4rem)] md:pt-[97px]">
@@ -43,7 +70,7 @@ export default function HomeHero() {
             style={delay(150)}
           >
             <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
-            JMB Social<span className="max-sm:hidden"> · Digital Studio</span> · UK
+            JMB Social<span className="max-sm:hidden"> · {siteConfig.descriptor}</span> · UK
           </p>
         </div>
 
@@ -57,35 +84,31 @@ export default function HomeHero() {
               Starting prices · introductory rates
             </p>
             <ul className="flex flex-col gap-2">
-              {priceRows.map((row) => {
-                const variant = findVariant(row.name);
-                if (!variant) return null;
-                return (
-                  <li key={row.title} className="rounded-2xl bg-white/10 p-3.5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-base font-medium text-cream">{row.title}</p>
-                        <p className="mt-0.5 text-xs text-cream/70">{row.detail}</p>
-                      </div>
-                      <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] text-cream/90">
-                        {cadenceLabel[variant.cadence]}
-                      </span>
+              {heroPriceRows.map((row) => (
+                <li key={row.title} className="rounded-2xl bg-white/10 p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-base font-medium text-cream">{row.title}</p>
+                      <p className="mt-0.5 text-xs text-cream/70">{row.detail}</p>
                     </div>
-                    <p className="mt-2 text-[1.7rem] font-light leading-none tracking-tight text-cream">
-                      <span className="mr-2 text-xs font-normal text-cream/65">From</span>
-                      {variant.price}
-                    </p>
-                    <span
-                      className="mt-3 block h-2 opacity-60"
-                      style={{
-                        background:
-                          "repeating-linear-gradient(90deg, rgba(255,255,255,0.7) 0 1px, transparent 1px 6px)",
-                      }}
-                      aria-hidden="true"
-                    />
-                  </li>
-                );
-              })}
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-2.5 py-1 text-[10px] text-cream/90">
+                      {row.cadence}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-2xl font-light leading-none tracking-tight text-cream">
+                    <span className="mr-2 text-xs font-normal text-cream/65">{row.prefix}</span>
+                    {row.price}
+                  </p>
+                  <span
+                    className="mt-2 block h-1.5 opacity-60"
+                    style={{
+                      background:
+                        "repeating-linear-gradient(90deg, rgba(255,255,255,0.7) 0 1px, transparent 1px 6px)",
+                    }}
+                    aria-hidden="true"
+                  />
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -100,11 +123,12 @@ export default function HomeHero() {
               </span>
             </h1>
             <p
-              className="hero-reveal mt-6 max-w-md text-base leading-relaxed text-cream [text-shadow:0_1px_2px_rgba(10,12,8,0.55),0_2px_22px_rgba(10,12,8,0.75)]"
+              className="hero-reveal mt-6 max-w-lg text-base leading-relaxed text-cream [text-shadow:0_1px_2px_rgba(10,12,8,0.55),0_2px_22px_rgba(10,12,8,0.75)]"
               style={delay(450)}
             >
-              Websites, creative direction and digital support for local businesses, brands and
-              emerging talent. I&rsquo;m Jackson, and I do the work myself.
+              Creative direction, PR and photography for models, fashion brands, musicians and DJs,
+              plus websites, content and ads for local businesses. I&rsquo;m Jackson, and I do the
+              work myself.
             </p>
           </div>
 

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteConfig.url}${path}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "" ? 1 : path === "/creative" ? 0.9 : 0.8, // Creative, PR and photography lead
   }));
 
   const projectRoutes = projects.map((project) => ({

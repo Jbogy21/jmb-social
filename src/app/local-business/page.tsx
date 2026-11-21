@@ -21,7 +21,7 @@ import { heroScenes } from "@/lib/heroScenes";
 export const metadata: Metadata = {
   title: "Websites & Reels for local businesses",
   description:
-    "Websites, short-form video and ads for trades, shops and workshops, with real client work, real results and starting prices shown up front.",
+    "Websites, short-form video and ads for new and small businesses that are short on time: trades, shops and workshops, with real client work, real results and starting prices shown up front.",
   alternates: { canonical: "/local-business" },
 };
 
@@ -40,9 +40,10 @@ export default function LocalBusinessPage() {
               Websites and Reels for local businesses.
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/85">
-              Helping local businesses look more professional online, build
-              trust and make it easier for customers to enquire. Made for
-              trades, shops and workshops.
+              Websites and content for new and small businesses that are short
+              on time. I help local businesses look more professional online,
+              build trust and make it easier for customers to enquire. Made
+              for trades, shops and workshops.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button href="/contact" variant="light">
@@ -74,7 +75,7 @@ export default function LocalBusinessPage() {
       <Capabilities index="" />
       <PriceEstimator offerActive={isChristmasOfferActive()} />
       <FreeReview />
-      <FAQ index="" omit={["AI agent", "press coverage"]} />
+      <FAQ index="" omit={["AI agent", "press coverage", "photography"]} />
       <AboutPreview />
       <CTASection
         heading="Want more people to find you?"

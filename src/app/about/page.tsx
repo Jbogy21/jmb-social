@@ -12,20 +12,20 @@ import { background, founder, siteConfig } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "JMB Social is a founder-led digital studio, founded in West Sussex. You work directly with Jackson on websites, creative direction and digital builds.",
+    "JMB Social is a founder-led studio, founded in West Sussex. You work directly with Jackson on creative direction, PR, photography, websites and digital builds.",
   alternates: { canonical: "/about" },
 };
 
 const routes = [
   {
+    title: "Creative, campaign, PR & photography",
+    description:
+      "For models, fashion brands, musicians and DJs: portfolios, press kits, launch pages and photography that present your work properly and give it somewhere to land.",
+  },
+  {
     title: "Local business & trades",
     description:
       "For builders, landscapers, garages and workshops: a website, project content and a clear route to an enquiry, built so customers can trust you before they call.",
-  },
-  {
-    title: "Creative, campaign & PR",
-    description:
-      "For models, fashion brands, musicians and DJs: portfolios, launch pages and creative direction that present your work properly and give it somewhere to land.",
   },
   {
     title: "Digital builds",
@@ -45,9 +45,9 @@ export default function AboutPage() {
               Built to be <span className="font-display whitespace-nowrap font-normal italic tracking-[-0.03em] text-[#f1e3b0]">hands-on.</span>
             </h1>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-cream/85">
-              JMB Social is a founder-led digital studio, founded in West
-              Sussex and working with local businesses, brands and emerging
-              talent across Sussex, Surrey and London.
+              JMB Social is a founder-led studio, founded in West Sussex,
+              working with models, fashion brands, musicians and DJs, and with
+              local businesses, across Sussex, Surrey and London.
             </p>
             <p className="mt-5 max-w-md text-base leading-relaxed text-cream/90">
               You work with me directly, from the first conversation to the

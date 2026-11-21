@@ -1,4 +1,4 @@
-import { callSheet } from "@/lib/data";
+import { callSheet, siteConfig } from "@/lib/data";
 import SectionLabel from "./SectionLabel";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -41,7 +41,7 @@ export default function CallSheet({
                 <span className="rec-dot h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
                 Call sheet
               </span>
-              <span className="text-fg-70">JMB Social · Digital Studio</span>
+              <span className="text-fg-70">JMB Social · {siteConfig.descriptor}</span>
             </div>
 
             <dl className="grid grid-cols-2 border-b border-line md:grid-cols-3 lg:grid-cols-6">

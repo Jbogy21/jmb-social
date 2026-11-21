@@ -4,7 +4,7 @@
 export const siteConfig = {
   name: "JMB Social",
   shortName: "JMB",
-  descriptor: "Digital Studio",
+  descriptor: "Creative & Digital Studio",
   // Switch this to the custom domain once it is registered and connected.
   url: "https://jmb-social.vercel.app",
   email: "JMBSocial0@gmail.com",
@@ -22,9 +22,9 @@ export const siteConfig = {
   // or "off".
   cursorEffect: "viewfinder",
   description:
-    "JMB Social is a founder-led digital studio, founded in West Sussex, making websites, creative direction and digital support for local businesses, brands and emerging talent across Sussex, Surrey and London.",
+    "JMB Social is a founder-led studio, founded in West Sussex, offering creative direction, PR and photography for models, fashion brands, musicians and DJs, plus websites, content and ads for local businesses, across Sussex, Surrey and London.",
   heroDescription:
-    "I'm Jackson. I make websites, creative direction and digital support for local businesses, brands and emerging talent.",
+    "I'm Jackson. I design, build and run creative direction, PR and photography for models, fashion brands, musicians and DJs, plus websites, content and ads for local businesses.",
   social: {
     instagram: "https://www.instagram.com/jmb_social/",
     linkedin: "https://www.linkedin.com/in/jackson-booker-214874427",
@@ -63,8 +63,9 @@ export const founderVideo = {
 };
 
 export const navLinks = [
-  { label: "Local business", href: "/local-business" },
   { label: "Creative", href: "/creative" },
+  { label: "Photography", href: "/creative#photography" },
+  { label: "Local business", href: "/local-business" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -100,7 +101,52 @@ export type ServiceFamily = {
   variants: ServiceVariant[];
 };
 
+// PLACEHOLDER PRICES for Jackson: the Photography prices below are deliberately NOT set. They
+// read "To be confirmed" on the site. When you have decided each price, replace the text with a
+// figure such as "£150" (it then shows as "From £150" like the rest) and delete this note.
+export const photographyPriceTbc = "To be confirmed";
+
 export const serviceFamilies: ServiceFamily[] = [
+  {
+    slug: "photography",
+    number: "08",
+    title: "Photography",
+    shortTitle: "Photography",
+    tagline: "Photos for people and brands who need to be seen properly.",
+    summary:
+      "Portraits, press and promo photos, lookbook imagery and behind-the-scenes or event content, shot and edited by me. For models, fashion brands, musicians and DJs, and for local businesses that need good photos of their work, team or premises.",
+    note: "Photography prices are being confirmed. Ask for a written quote and I'll agree what is shot, how many edited images you get and the price before anything starts. Everyone photographed agrees in writing first, and anyone under 18 needs a parent or guardian to agree.",
+    variants: [
+      {
+        name: "Portrait & portfolio shoot",
+        description:
+          "A shoot and a set of edited images for a model portfolio, comp card or personal brand.",
+        price: photographyPriceTbc,
+        cadence: "project",
+      },
+      {
+        name: "Press & promo photos",
+        description:
+          "Press-ready photos for artists, DJs and brands, with the credit line and the files a promoter or journalist needs.",
+        price: photographyPriceTbc,
+        cadence: "project",
+      },
+      {
+        name: "Lookbook & campaign imagery",
+        description:
+          "Images for a drop, a collection or a campaign, planned with the launch page and social posts in mind.",
+        price: photographyPriceTbc,
+        cadence: "project",
+      },
+      {
+        name: "Behind-the-scenes & event content",
+        description:
+          "Photos and short clips from a shoot, a set or a night, edited for socials and the recap.",
+        price: photographyPriceTbc,
+        cadence: "project",
+      },
+    ],
+  },
   {
     slug: "web",
     number: "01",
@@ -509,8 +555,24 @@ export type ServicePillar = {
 // Options are looked up by name from serviceFamilies, so prices live in one place.
 export const servicePillars: ServicePillar[] = [
   {
-    slug: "web",
+    slug: "photography",
     number: "01",
+    title: "Photography",
+    tagline: "Portraits, press photos and campaign imagery.",
+    summary:
+      "Shot and edited by me for models, fashion brands, musicians and DJs, and for local businesses that need good photos of their work. The same person plans the shoot, takes the photos and finishes them.",
+    note: "Prices are being confirmed. Ask for a written quote and the price is agreed before anything is shot. Everyone photographed agrees in writing first.",
+    headline: [
+      "Portrait & portfolio shoot",
+      "Press & promo photos",
+      "Lookbook & campaign imagery",
+      "Behind-the-scenes & event content",
+    ],
+    more: [],
+  },
+  {
+    slug: "web",
+    number: "02",
     title: "Websites",
     tagline: "Websites built to be found, trusted and contacted.",
     summary:
@@ -529,7 +591,7 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     slug: "social",
-    number: "02",
+    number: "03",
     title: "Content & social",
     tagline: "Short-form content that gets seen, posted consistently.",
     summary:
@@ -544,7 +606,7 @@ export const servicePillars: ServicePillar[] = [
   },
   {
     slug: "ads",
-    number: "03",
+    number: "04",
     title: "Ads & brand",
     tagline: "Ads and identity that look the part and are built to be tested.",
     summary:
@@ -608,8 +670,47 @@ export type StagePanel = {
 // these panels describe the outcome and link to the options and starting prices.
 export const stagePanels: StagePanel[] = [
   {
-    slug: "local",
+    slug: "creative",
     number: "01",
+    title: "Creative, campaign, PR & photography",
+    fullTitle: "Creative profile, campaign, PR & photography",
+    blurb:
+      "A stronger portfolio, a press kit, a launch page and photography that give your work somewhere to land.",
+    items: [
+      { label: "Portfolios, comp cards & EPKs", href: "/creative#lanes" },
+      { label: "Photography & press photos", href: "/creative#photography" },
+      { label: "Launch, release & event pages", href: "/creative#lanes" },
+      { label: "Press kits & first projects", href: "/creative#press" },
+    ],
+    scope: [
+      "Personal brand and profile development",
+      "Creative direction",
+      "Photography: portrait and portfolio shoots, press and promo photos, lookbook imagery",
+      "Behind-the-scenes and event content",
+      "PR support: press kits, contact research and pitch drafts",
+      "Portfolio websites",
+      "Model, artist and DJ portfolio presentation",
+      "Digital portfolios, comp cards and press-kit design",
+      "Artist EPKs, release pages and event pages",
+      "Fashion campaign concepts and drop launches",
+      "Music release campaigns and content direction",
+      "Social media strategy",
+      "Paid social campaign creative",
+      "Website design and launch pages",
+      "Brand positioning and visual identity direction",
+    ],
+    note: "PR here means profile development, press-kit preparation, contact research and launch direction. Nothing is guaranteed: no press placements, representation, streams or viral results. Media outreach beyond that is scoped separately. Everyone photographed agrees in writing first.",
+    cta: { label: "The creative side", href: "/creative" },
+    tone: "signal",
+    exhibit: {
+      kind: "note",
+      label: "First collaboration · In production",
+      text: "A starter portfolio and an Instagram, built with an emerging model. The results go on the Creative page as they are finished.",
+    },
+  },
+  {
+    slug: "local",
+    number: "02",
     title: "Local business & trades",
     fullTitle: "Local business & trades",
     blurb: "A website that makes it easier for the right customer to trust you and get in touch.",
@@ -639,42 +740,6 @@ export const stagePanels: StagePanel[] = [
       alt: "The Wheelers Autoworks website, designed and built by JMB Social",
       caption: "Wheelers Autoworks · garage website and Reels",
       aspect: "16/9",
-    },
-  },
-  {
-    slug: "creative",
-    number: "02",
-    title: "Creative, campaign & PR",
-    fullTitle: "Creative profile, campaign & PR support",
-    blurb:
-      "A stronger digital portfolio, a launch page and campaign direction that give your work somewhere to land.",
-    items: [
-      { label: "Portfolios, comp cards & EPKs", href: "/creative#lanes" },
-      { label: "Launch, release & event pages", href: "/creative#lanes" },
-      { label: "Campaign direction & content", href: "/creative#lanes" },
-      { label: "First projects & press kit pack", href: "/creative#first-projects" },
-    ],
-    scope: [
-      "Personal brand and profile development",
-      "Creative direction",
-      "Portfolio websites",
-      "Model, artist and DJ portfolio presentation",
-      "Digital portfolios, comp cards and press-kit design",
-      "Artist EPKs, release pages and event pages",
-      "Fashion campaign concepts and drop launches",
-      "Music release campaigns and content direction",
-      "Social media strategy",
-      "Paid social campaign creative",
-      "Website design and launch pages",
-      "Brand positioning and visual identity direction",
-    ],
-    note: "PR here means profile development, press-kit preparation, contact research and launch direction. Nothing is guaranteed: no press placements, representation, streams or viral results. Media outreach beyond that is scoped separately.",
-    cta: { label: "The creative side", href: "/creative" },
-    tone: "signal",
-    exhibit: {
-      kind: "note",
-      label: "First collaboration · In production",
-      text: "A starter portfolio and an Instagram, built with an emerging model. The results go on the Creative page as they are finished.",
     },
   },
   {
@@ -902,6 +967,11 @@ export const faqs = [
       "Yes. Care plans cover hosting, security, monitoring and a monthly improvement hour, and retainers cover ongoing development, optimisation and ad management.",
   },
   {
+    question: "Do you do photography?",
+    answer:
+      "Yes. I shoot portraits and portfolio sets, press and promo photos, lookbook imagery and behind-the-scenes or event content, and I'm studying A level Photography alongside running JMB Social. Prices are being confirmed, so ask for a written quote and the price is agreed before anything is shot. Everyone photographed agrees in writing first, and anyone under 18 needs a parent or guardian to agree.",
+  },
+  {
     question: "Will you get me press coverage?",
     answer:
       "No, and nobody honestly can promise that. I build the press kit, research the right contacts and draft personalised pitches. Whether anyone replies is up to them, and you approve everything before it is sent.",
@@ -981,20 +1051,26 @@ export type Project = {
   tools: string[];
 };
 
-export type WorkGroup = "websites" | "local" | "creative" | "music" | "content" | "builds";
+export type WorkGroup = "creative" | "photography" | "music" | "websites" | "local" | "content" | "builds";
 
 // The groups the Work page filters by. `empty` is what a visitor sees when a group has no
 // finished projects yet, so the filter is honest instead of a dead end.
 export const workGroups: { id: WorkGroup; label: string; empty: string }[] = [
-  { id: "websites", label: "Websites", empty: "No website projects in this group yet." },
-  { id: "local", label: "Local business", empty: "No local business projects in this group yet." },
   {
     id: "creative",
     label: "Fashion & creative",
     empty:
       "My first creative collaboration is in production. The finished work will appear here once it is final and approved.",
   },
+  {
+    id: "photography",
+    label: "Photography",
+    empty:
+      "No photography to show yet. Finished work will appear here once it is final and everyone in it has agreed in writing.",
+  },
   { id: "music", label: "Music & events", empty: "No music or event projects to show yet." },
+  { id: "websites", label: "Websites", empty: "No website projects in this group yet." },
+  { id: "local", label: "Local business", empty: "No local business projects in this group yet." },
   { id: "content", label: "Content & campaigns", empty: "No content or campaign projects in this group yet." },
   { id: "builds", label: "Digital builds", empty: "No digital build projects in this group yet." },
 ];
@@ -1309,7 +1385,8 @@ export const founder = {
   photoAlt: "Jackson Booker, founder of JMB Social",
   intro: "Hi, I'm Jackson.",
   story: [
-    "I run JMB Social, a founder-led digital studio. I make websites, creative direction and digital support for local businesses, brands and emerging talent, and you work with me directly, from the first message to the finished work. I answer every message myself.",
+    "I run JMB Social, a founder-led studio. I design, build and run creative direction, PR and photography for models, fashion brands, musicians and DJs, and websites, content and ads for local businesses. You work with me directly, from the first message to the finished work, and I answer every message myself.",
+    "Creative work and photography are where I'm putting my energy next. I'm studying A level Photography alongside running JMB Social, and I offer portrait and portfolio shoots, press and promo photos, lookbook imagery and behind-the-scenes or event content, together with the profiles, press kits and launch pages that go with them.",
     "My first projects were for real businesses I know: a garage in Cowfold, a furniture restoration workshop and a tree care company. This summer I interned at Class Agency, where I learned how a working agency scopes and delivers client work.",
     "If you'd like to talk about a project, or just want an honest second opinion on your website, message me.",
   ],
@@ -1414,6 +1491,24 @@ export const firstProjectsOffer = {
     },
   ] as FirstProjectsTrack[],
 
+  // Optional extra on any track. PLACEHOLDER for Jackson: the price is NOT set. Set `price` to a
+  // figure (for example "£150") when you have decided it; until then the site says
+  // "Price to be confirmed".
+  photography: {
+    eyebrow: "Optional add-on",
+    title: "Add photography.",
+    text: "A portrait or press-photo shoot with a small set of edited images for your portfolio, press kit or launch. Add it to any track, or ask about it on its own.",
+    included: [
+      "A planned shoot, with your say in the look",
+      "A small set of edited images (the number is agreed in writing first)",
+      "Files sized for the web and for print",
+    ],
+    price: null as string | null,
+    priceFallback: "Price to be confirmed",
+    consent:
+      "Everyone in a photo agrees in writing first, and anyone under 18 needs a parent or guardian to agree. No promises about coverage, replies or marketing results.",
+  },
+
   inReturnTitle: "What I ask in return",
   inReturn: [
     "Permission to show the finished work. You have a say in what is shown.",
@@ -1494,6 +1589,29 @@ export const pressOffer = {
   priceDetail: "One fixed scope: the press kit, the contact list and five pitch drafts. Agreed in writing first.",
   priceFallback: "Priced up front, agreed in writing.",
 
+  // The sample press kit shown on the Creative page. It is a made-up DJ, labelled as a sample
+  // everywhere. If the website address changes, the footer line inside these files needs
+  // regenerating too (it says jmb-social.vercel.app).
+  sample: {
+    label: "Sample · fictional artist",
+    title: "See what a press kit looks like.",
+    text: "A sample press kit for a made-up DJ, so you can see what you would get. Every name, line, link and contact in it is invented, and nothing in it is a real artist, quote or achievement. The quotes box is left empty on purpose.",
+    plain: {
+      label: "The kit",
+      image: "/samples/press-kit/sample-press-kit.png",
+      alt: "A sample one-page press kit for a fictional artist, with a bio, an at-a-glance table, placeholder press photos, links, an empty quotes box and booking contacts.",
+      page: "/samples/press-kit/sample-press-kit.html",
+      pdf: "/samples/press-kit/sample-press-kit.pdf",
+    },
+    notes: {
+      label: "With notes",
+      image: "/samples/press-kit/sample-press-kit-annotated.png",
+      alt: "The same sample press kit with numbered notes explaining why each section is there.",
+      page: "/samples/press-kit/sample-press-kit-annotated.html",
+      pdf: "/samples/press-kit/sample-press-kit-annotated.pdf",
+    },
+  },
+
   ctaLabel: "Ask about a press kit pack",
   whatsappMessage: "Hi Jackson, I'm interested in the press kit and introductions pack.",
   note: "This is design and research work. I don't promise press coverage or replies.",
@@ -1514,6 +1632,8 @@ export const creativePhotos: {
   music: Photo;
   collaboration: Photo[];
   offer: Photo;
+  /** The Photography lane. Only add a photo of a person once they have agreed in writing. */
+  photography: { portrait: Photo; press: Photo; lookbook: Photo; behindTheScenes: Photo };
 } = {
   models: { src: "", alt: "" },
   fashion: { src: "", alt: "" },
@@ -1524,6 +1644,12 @@ export const creativePhotos: {
     { src: "", alt: "" },
   ],
   offer: { src: "", alt: "" },
+  photography: {
+    portrait: { src: "", alt: "" },
+    press: { src: "", alt: "" },
+    lookbook: { src: "", alt: "" },
+    behindTheScenes: { src: "", alt: "" },
+  },
 };
 
 /* -------------------------------------------------------------------------- */
@@ -1604,10 +1730,14 @@ export const estimator = {
 /* -------------------------------------------------------------------------- */
 
 export const creativeHelpOption = "Fashion, music or modelling content";
-export const pressHelpOption = "Press kit & introductions";
+export const photographyHelpOption = "Photography";
+export const pressHelpOption = "PR & press kit";
 export const callHelpOption = "A call or consultation";
 
 export const helpOptions = [
+  creativeHelpOption,
+  photographyHelpOption,
+  pressHelpOption,
   "Free website review",
   "Website design / redesign",
   "App development",
@@ -1616,8 +1746,6 @@ export const helpOptions = [
   "Ad creative & branding",
   "Social media",
   "SEO & analytics",
-  creativeHelpOption,
-  pressHelpOption,
   callHelpOption,
   "Not sure yet",
 ] as const;

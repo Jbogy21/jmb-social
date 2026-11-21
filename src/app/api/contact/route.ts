@@ -57,6 +57,7 @@ export async function POST(request: Request) {
   const fromPress = payload.source === "press";
   const fromCall = payload.source === "call";
   const fromEstimate = payload.source === "estimate";
+  const fromPhotography = payload.source === "photography";
 
   const lines = [
     `Name: ${name}`,
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
     ...(fromPress ? ["Came from: Press kit & introductions pack (Creative page)"] : []),
     ...(fromCall ? ["Came from: Schedule a call button (call request: see Details for times)"] : []),
     ...(fromEstimate ? ["Came from: Price estimator (their picks are at the top of Details)"] : []),
+    ...(fromPhotography ? ["Came from: Photography enquiry (Creative page or the Photography link)"] : []),
     "",
     "Details:",
     details || "-",
@@ -97,7 +99,7 @@ export async function POST(request: Request) {
         from: "JMB Social Website <onboarding@resend.dev>",
         to: [siteConfig.email.toLowerCase()],
         reply_to: email,
-        subject: `${claimedOffer ? "[Christmas offer] " : ""}${fromFirstProjects ? "[First projects] " : ""}${fromPress ? "[Press kit] " : ""}${fromCall ? "[Call request] " : ""}${fromEstimate ? "[Estimate] " : ""}New enquiry from ${name}`,
+        subject: `${claimedOffer ? "[Christmas offer] " : ""}${fromFirstProjects ? "[First projects] " : ""}${fromPress ? "[Press kit] " : ""}${fromCall ? "[Call request] " : ""}${fromEstimate ? "[Estimate] " : ""}${fromPhotography ? "[Photography] " : ""}New enquiry from ${name}`,
         text: lines.join("\n"),
       }),
     });

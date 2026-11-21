@@ -8,7 +8,7 @@ import { siteConfig, isChristmasOfferActive } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with JMB Social: tell me what you need help with and I'll come back to you within one to two working days. Call, WhatsApp, email or use the form.",
+    "Start a project with JMB Social: creative direction, photography, PR, websites, content or ads. Tell me what you need help with and I'll come back to you within one to two working days. Call, WhatsApp, email or use the form.",
   alternates: { canonical: "/contact" },
 };
 
@@ -26,9 +26,9 @@ export default function ContactPage() {
               </span>
             </h1>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-cream/85">
-              Tell me about the business, the brand or the project and what you need: a website,
-              creative direction, content, or something in between. I read every enquiry myself and
-              reply within one to two working days.
+              Tell me about you, the brand or the business and what you need: creative direction,
+              photography, PR, a website, content, or something in between. I read every enquiry
+              myself and reply within one to two working days.
             </p>
           </div>
 

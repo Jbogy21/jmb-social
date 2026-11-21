@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/lib/data";
 
 type Tone = "ink" | "cream";
 
@@ -31,7 +32,7 @@ export function StackedLogo({ tone = "cream" }: { tone?: Tone }) {
           JMB Social
         </p>
         <p className={`font-mono-label mt-1 text-[11px] ${c.secondary}`}>
-          Digital Studio
+          {siteConfig.descriptor}
         </p>
       </div>
     </div>

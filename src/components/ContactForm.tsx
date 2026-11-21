@@ -8,6 +8,7 @@ import {
   budgetOptions,
   christmasOffer,
   creativeHelpOption,
+  photographyHelpOption,
   pressHelpOption,
   callHelpOption,
 } from "@/lib/data";
@@ -36,6 +37,7 @@ export default function ContactForm({ offerActive = false }: { offerActive?: boo
   const forFirstProjects = source === "first-projects";
   const forPress = source === "press";
   const forCall = source === "call";
+  const forPhotography = source === "photography";
   const forEstimate = source === "estimate";
   // The price estimator sends its summary along, to start the message from.
   const estimate = useSyncExternalStore(
@@ -43,15 +45,17 @@ export default function ContactForm({ offerActive = false }: { offerActive?: boo
     () => (forEstimate ? (new URLSearchParams(window.location.search).get("est") ?? "").slice(0, 900) : ""),
     () => "",
   );
-  const forCreative = source === "creative" || forFirstProjects || forPress;
+  const forCreative = source === "creative" || forFirstProjects || forPress || forPhotography;
   const helpNeeded = picked ??
     (forCall
       ? [callHelpOption]
       : forPress
         ? [pressHelpOption]
-        : forCreative
-          ? [creativeHelpOption]
-          : []);
+        : forPhotography
+          ? [photographyHelpOption]
+          : forCreative
+            ? [creativeHelpOption]
+            : []);
 
   function toggleHelp(option: string) {
     setPicked(
@@ -83,9 +87,11 @@ export default function ContactForm({ offerActive = false }: { offerActive?: boo
           ? "press"
           : forCall
             ? "call"
-            : forEstimate
-              ? "estimate"
-              : undefined,
+            : forPhotography
+              ? "photography"
+              : forEstimate
+                ? "estimate"
+                : undefined,
       hp: formData.get("hp"),
     };
 

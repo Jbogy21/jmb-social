@@ -10,13 +10,15 @@ import { Button } from "@/components/Button";
 import ScheduleCallButton from "@/components/ScheduleCallButton";
 import FirstProjectsOffer from "@/components/FirstProjectsOffer";
 import PressOffer from "@/components/PressOffer";
+import PhotographySection from "@/components/PhotographySection";
+import SamplePressKit from "@/components/SamplePressKit";
 import ReelPane from "@/components/ReelPane";
 import { heroScenes } from "@/lib/heroScenes";
 
 export const metadata: Metadata = {
-  title: "Creative: fashion, music & modelling",
+  title: "Creative direction, PR & photography",
   description:
-    "Portfolios, launch pages and creative direction for models, fashion brands and musicians. First projects at an introductory price, plus a press kit pack.",
+    "Creative direction, PR and photography for models, fashion brands, musicians and DJs: portfolios, press kits, launch pages and photos. First projects at an introductory price, plus a press kit pack and a sample press kit.",
   alternates: { canonical: "/creative" },
 };
 
@@ -85,7 +87,9 @@ const keywords = [
   "Reels",
   "Lookbooks",
   "Comp cards",
+  "Photography",
   "Press kits",
+  "Press photos",
   "Release pages",
   "Launch pages",
   "Visualisers",
@@ -161,8 +165,8 @@ export default function CreativePage() {
 
             <div className="lg:col-span-4">
               <p className="max-w-sm text-lg leading-relaxed text-cream/90">
-                Portfolios, launch pages and creative direction for models, fashion brands,
-                musicians and DJs. Your work, presented properly.
+                Creative direction, PR and photography for models, fashion brands, musicians and
+                DJs. Your work, presented properly.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button href="/contact?for=creative" variant="signal">
@@ -172,6 +176,22 @@ export default function CreativePage() {
                   What I make
                 </Button>
               </div>
+              <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+                {[
+                  ["Photography", "#photography"],
+                  ["PR & press kits", "#press"],
+                  ["Sample press kit", "#sample-press-kit"],
+                  ["First projects", "#first-projects"],
+                ].map(([label, href]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="font-mono-label underline-hover inline-flex min-h-8 items-center text-[11px] text-cream-70 hover:text-cream"
+                  >
+                    {label} ↓
+                  </Link>
+                ))}
+              </nav>
             </div>
           </div>
         </div>
@@ -280,6 +300,12 @@ export default function CreativePage() {
         </div>
       </section>
 
+      <PhotographySection />
+
+      <PressOffer index="" />
+
+      <SamplePressKit />
+
       <section className="relative border-b border-white/10 py-24 md:py-32">
         <div className="container-edge grid gap-12 lg:grid-cols-12 lg:gap-14">
           <RevealOnScroll className="lg:col-span-5">
@@ -346,8 +372,6 @@ export default function CreativePage() {
       </section>
 
       <FirstProjectsOffer index="03" />
-
-      <PressOffer index="04" />
 
       <section className="relative border-b border-white/10 py-24 md:py-32">
         <div className="container-edge">

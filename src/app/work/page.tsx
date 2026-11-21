@@ -8,7 +8,7 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected work from JMB Social, grouped by websites, local business, fashion and creative, music and events, content and campaigns, and digital builds.",
+    "Selected work from JMB Social, grouped by fashion and creative, photography, music and events, websites, local business, content and campaigns, and digital builds.",
   alternates: { canonical: "/work" },
 };
 
@@ -23,9 +23,10 @@ export default function WorkPage() {
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/85">
             Real projects for independent businesses across Sussex, Surrey and
-            London, plus the studio site itself. The creative side is new, so
-            that work appears here as it is finished. Concept projects are
-            clearly labelled and show how I would approach apps and AI agents.
+            London, plus the studio site itself. The creative and photography
+            side is new, so that work appears here as it is finished, and only
+            once everyone in it has agreed. Concept projects are clearly
+            labelled and show how I would approach apps and AI agents.
           </p>
         </div>
       </PageHero>

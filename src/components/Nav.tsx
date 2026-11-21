@@ -61,7 +61,7 @@ export default function Nav() {
                 key={link.href}
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={`font-mono-label flex items-center gap-2 rounded-full px-4 py-2.5 text-[11px] transition-colors duration-200 ${
+                className={`font-mono-label flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-[11px] transition-colors duration-200 xl:px-4 ${
                   current
                     ? "bg-white/15 text-cream"
                     : "text-cream/80 hover:bg-white/10 hover:text-cream"
@@ -76,7 +76,7 @@ export default function Nav() {
 
         <Link
           href="/contact"
-          className="font-mono-label group hidden items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-[11px] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97] lg:inline-flex"
+          className="font-mono-label group hidden items-center gap-2 whitespace-nowrap rounded-full bg-cream px-6 py-3.5 text-[11px] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97] xl:inline-flex"
         >
           Start a project
           <span

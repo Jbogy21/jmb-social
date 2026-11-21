@@ -11,9 +11,9 @@ export default function Footer() {
         <div className="col-span-2 max-w-sm md:col-span-1">
           <StackedLogo />
           <p className="mt-6 text-sm leading-relaxed text-cream-70">
-            Websites, short-form video and ads for local businesses, and
-            content and portfolios for people building a name in fashion,
-            music and modelling.
+            Creative direction, PR and photography for people building a
+            name in fashion, music and modelling, plus websites, short-form
+            video and ads for local businesses.
           </p>
         </div>
 

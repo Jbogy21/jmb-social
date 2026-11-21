@@ -25,10 +25,10 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ display: "flex", fontSize: 64, lineHeight: 1.1, maxWidth: 980 }}>
-            Make your business impossible to ignore.
+            Be impossible to ignore.
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "#a7ab8f", fontFamily: "sans-serif" }}>
-            Websites · Apps · AI agents · Paid media — {siteConfig.location}
+            Creative direction · PR · Photography · Websites · Ads — {siteConfig.location}
           </div>
         </div>
       </div>

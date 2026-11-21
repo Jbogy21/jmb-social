@@ -23,7 +23,7 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description:
-    "Services for local businesses and trades, for creative people and brands, and for digital builds. Clear starting prices, and apps and AI agents quoted per project.",
+    "Services for creative people and brands (creative direction, PR and photography), for local businesses and trades, and for digital builds. Clear starting prices, with apps and AI agents quoted per project.",
   alternates: { canonical: "/services" },
 };
 
@@ -61,12 +61,18 @@ function VariantRow({ variant }: { variant: ServiceVariant }) {
         <p className="font-mono-label text-[11px] text-fg-50">
           {!/\d/.test(variant.price) ? "Price" : variant.price.includes("–") ? "Typically" : "From"}
         </p>
-        <p className="font-display whitespace-nowrap text-2xl font-medium leading-none text-fg sm:text-3xl">
+        <p
+          className={`font-display font-medium leading-none text-fg ${
+            /\d/.test(variant.price) ? "whitespace-nowrap text-2xl sm:text-3xl" : "text-lg sm:text-xl"
+          }`}
+        >
           {variant.price}
         </p>
-        <p className="font-mono-label text-[11px] text-fg-50 sm:mt-1.5">
-          {cadenceLabel[variant.cadence]}
-        </p>
+        {/\d/.test(variant.price) && (
+          <p className="font-mono-label text-[11px] text-fg-50 sm:mt-1.5">
+            {cadenceLabel[variant.cadence]}
+          </p>
+        )}
       </div>
     </li>
   );
@@ -86,8 +92,8 @@ export default function ServicesPage() {
             Clear services. <span className="font-display whitespace-nowrap font-normal italic tracking-[-0.03em] text-[#f1e3b0]">Clear prices.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/85">
-            Services for local businesses and trades, for creative people and
-            brands, and for digital builds that either can use. Starting prices
+            Services for creative people and brands, for local businesses and
+            trades, and for digital builds that either can use. Starting prices
             are shown below, and bigger builds are quoted per project.
           </p>
           <p className="font-mono-label mt-6 inline-block rounded-full border border-white/30 px-4 py-2 text-[11px] text-cream/85">
@@ -165,7 +171,11 @@ export default function ServicesPage() {
                     </p>
                   )}
                   <div className="mt-8">
-                    <Button href="/contact" variant="secondary" arrow>
+                    <Button
+                      href={pillar.slug === "photography" ? "/contact?for=photography" : "/contact"}
+                      variant="secondary"
+                      arrow
+                    >
                       Discuss {pillar.title.toLowerCase()}
                     </Button>
                   </div>

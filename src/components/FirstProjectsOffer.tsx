@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   christmasOffer,
   christmasPrice,
@@ -107,6 +108,42 @@ export default function FirstProjectsOffer({ index = "03" }: { index?: string })
                 </RevealOnScroll>
               ))}
             </div>
+
+            {/* Photography: an optional extra on any track. Its price is a placeholder until set. */}
+            <RevealOnScroll className="mt-3">
+              <article className="grid gap-6 rounded-3xl border border-dashed border-signal/60 bg-[#150e0b] p-5 text-cream sm:p-7 md:grid-cols-12 md:items-center md:gap-10">
+                <div className="md:col-span-5">
+                  <p className="font-mono-label text-[11px] text-signal-soft">
+                    {offer.photography.eyebrow}
+                  </p>
+                  <h3 className="font-display mt-3 text-3xl font-medium leading-tight">
+                    {offer.photography.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-cream/90">{offer.photography.text}</p>
+                </div>
+                <ul className="flex flex-col gap-2.5 md:col-span-4">
+                  {offer.photography.included.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-relaxed text-cream/90">
+                      <span aria-hidden="true" className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-signal" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="md:col-span-3">
+                  <p className="font-mono-label text-[11px] text-cream-70">Photography add-on</p>
+                  <p className="font-display mt-2 text-2xl font-medium leading-tight">
+                    {offer.photography.price ?? offer.photography.priceFallback}
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-cream/75">{offer.photography.consent}</p>
+                  <Link
+                    href="/contact?for=photography"
+                    className="font-mono-label underline-hover mt-4 inline-flex min-h-8 items-center text-[11px] text-cream hover:text-signal-soft"
+                  >
+                    Ask about photography →
+                  </Link>
+                </div>
+              </article>
+            </RevealOnScroll>
 
             <div className="mt-3 grid gap-3 md:grid-cols-12">
               <RevealOnScroll className="md:col-span-5">

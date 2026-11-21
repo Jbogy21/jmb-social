@@ -13,11 +13,32 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Creative, PR and photography come first and local business second, each given the same
+// room. (A staged switch: local business stays fully present.)
 const chapters = [
+  <Chapter
+    key="creative"
+    side="creative"
+    eyebrow="01 · Creative, PR & photography"
+    title={
+      <>
+        Building a name in{" "}
+        <span className="font-display italic font-normal tracking-[-0.03em] text-signal-soft">
+          fashion, music or modelling?
+        </span>
+      </>
+    }
+    body="Creative direction, PR and photography for people and brands who want to be seen properly: portfolios, press kits, launch pages and photos that give your work somewhere to land."
+    pills={["Portfolios", "Photography", "Press kits"]}
+    proof={{ text: "First creative collaboration, in production now.", live: true }}
+    cta={{ label: "Yes, that's me", href: "/creative" }}
+    link={{ label: "See the creative side", short: "See more", href: "/creative" }}
+    scenes={heroScenes.creative}
+  />,
   <Chapter
     key="trades"
     side="trades"
-    eyebrow="01 · Local business & trades"
+    eyebrow="02 · Local business & trades"
     title={
       <>
         Run a trade, shop or{" "}
@@ -32,25 +53,6 @@ const chapters = [
     cta={{ label: "Yes, that's me", href: "/local-business" }}
     link={{ label: "Every service and price", short: "See prices", href: "/services" }}
     scenes={heroScenes.trades}
-  />,
-  <Chapter
-    key="creative"
-    side="creative"
-    eyebrow="02 · Creative profile, campaign & PR"
-    title={
-      <>
-        Building a name in{" "}
-        <span className="font-display italic font-normal tracking-[-0.03em] text-signal-soft">
-          fashion, music or modelling?
-        </span>
-      </>
-    }
-    body="Helping creative people and brands present themselves properly, build a stronger image and create more opportunities."
-    pills={["Portfolios", "Campaigns", "Press kits"]}
-    proof={{ text: "First creative collaboration, in production now.", live: true }}
-    cta={{ label: "Yes, that's me", href: "/creative" }}
-    link={{ label: "See the creative side", short: "See more", href: "/creative" }}
-    scenes={heroScenes.creative}
     flip
   />,
 ];
@@ -62,8 +64,8 @@ export default function Home() {
       <HomeHero />
       <ChapterStage
         chapters={chapters}
-        cues={["Scroll for the creative side", "Scroll to continue"]}
-        shortCues={["Scroll for creative", "Scroll to continue"]}
+        cues={["Scroll for local business", "Scroll to continue"]}
+        shortCues={["Scroll for local", "Scroll to continue"]}
         skipTo="#what-i-do"
       />
       <ServiceStage panels={stagePanels} skipTo="#about-me" />
