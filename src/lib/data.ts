@@ -4,7 +4,8 @@
 export const siteConfig = {
   name: "JMB Social",
   shortName: "JMB",
-  descriptor: "Creative & Digital Studio",
+  // "Creative & Growth Studio" is the name Jackson confirmed on 21 Nov 2026 (everywhere).
+  descriptor: "Creative & Growth Studio",
   // Switch this to the custom domain once it is registered and connected.
   url: "https://jmb-social.vercel.app",
   email: "JMBSocial0@gmail.com",
@@ -1298,7 +1299,7 @@ export const projects: Project[] = [
     slug: "jmb-social-studio-site",
     status: "studio",
     client: "JMB Social",
-    industry: "Digital Studio",
+    industry: "Creative & Growth Studio",
     title: "Our own studio site, built the way we build for clients.",
     description:
       "A fast, statically rendered studio site with a custom design system, structured data and Git-based deployment.",
@@ -1598,17 +1599,17 @@ export const pressOffer = {
     text: "A sample press kit for a made-up DJ, so you can see what you would get. Every name, line, link and contact in it is invented, and nothing in it is a real artist, quote or achievement. The quotes box is left empty on purpose.",
     plain: {
       label: "The kit",
-      image: "/samples/press-kit/sample-press-kit.png",
+      image: "/samples/press-kit/ember-night-press-kit.png",
       alt: "A sample one-page press kit for a fictional artist, with a bio, an at-a-glance table, placeholder press photos, links, an empty quotes box and booking contacts.",
-      page: "/samples/press-kit/sample-press-kit.html",
-      pdf: "/samples/press-kit/sample-press-kit.pdf",
+      page: "/samples/press-kit/ember-night-press-kit.html",
+      pdf: "/samples/press-kit/ember-night-press-kit.pdf",
     },
     notes: {
       label: "With notes",
-      image: "/samples/press-kit/sample-press-kit-annotated.png",
+      image: "/samples/press-kit/ember-night-press-kit-annotated.png",
       alt: "The same sample press kit with numbered notes explaining why each section is there.",
-      page: "/samples/press-kit/sample-press-kit-annotated.html",
-      pdf: "/samples/press-kit/sample-press-kit-annotated.pdf",
+      page: "/samples/press-kit/ember-night-press-kit-annotated.html",
+      pdf: "/samples/press-kit/ember-night-press-kit-annotated.pdf",
     },
   },
 
