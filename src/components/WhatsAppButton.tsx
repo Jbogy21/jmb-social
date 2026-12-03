@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/data";
 export default function WhatsAppButton() {
   return (
     <a
+      data-chrome
       href={siteConfig.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"

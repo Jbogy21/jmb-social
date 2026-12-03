@@ -21,11 +21,13 @@ import type { ProjectVideo } from "@/lib/data";
 
 // The rainbow, outside in: sage, cream, soft ember, ember. Each fades out towards the edges.
 const ARC_COLOURS = [
-  { rgb: "167, 171, 143", alpha: 0.42, width: 1.5 },
-  { rgb: "236, 226, 200", alpha: 0.5, width: 1.5 },
-  { rgb: "240, 114, 74", alpha: 0.62, width: 1.5 },
-  { rgb: "228, 87, 46", alpha: 0.85, width: 2 },
+  { rgb: "167, 171, 143", alpha: 0.42, width: 1.5, variable: "--arc-1" },
+  { rgb: "236, 226, 200", alpha: 0.5, width: 1.5, variable: "--arc-2" },
+  { rgb: "240, 114, 74", alpha: 0.62, width: 1.5, variable: "--arc-3" },
+  { rgb: "228, 87, 46", alpha: 0.85, width: 2, variable: "--arc-4" },
 ];
+// A page can recolour the rainbow by setting --arc-1 to --arc-4 (any colour, alpha included).
+const arcColour = (c: (typeof ARC_COLOURS)[number]) => `var(${c.variable}, rgba(${c.rgb}, ${c.alpha}))`;
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -420,10 +422,10 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
                 x2="1000"
                 y2="0"
               >
-                <stop offset="0" stopColor={`rgb(${colour.rgb})`} stopOpacity="0" />
-                <stop offset="0.12" stopColor={`rgb(${colour.rgb})`} stopOpacity={colour.alpha} />
-                <stop offset="0.88" stopColor={`rgb(${colour.rgb})`} stopOpacity={colour.alpha} />
-                <stop offset="1" stopColor={`rgb(${colour.rgb})`} stopOpacity="0" />
+                <stop offset="0" style={{ stopColor: arcColour(colour), stopOpacity: 0 }} />
+                <stop offset="0.12" style={{ stopColor: arcColour(colour) }} />
+                <stop offset="0.88" style={{ stopColor: arcColour(colour) }} />
+                <stop offset="1" style={{ stopColor: arcColour(colour), stopOpacity: 0 }} />
               </linearGradient>
             ))}
           </defs>

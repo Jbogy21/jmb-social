@@ -1,0 +1,204 @@
+/* ------------------------------------------------------------------------------------------
+   Three design directions for JMB Social, compared side by side on /design/a, /b and /c.
+   One shared page structure (DesignPreview.tsx); each look only changes these tokens and a
+   few rules. The shared components inside (Reels arch, scroll sections, scroll line) pick the
+   look up through the same colour and font variables the rest of the site uses.
+   ------------------------------------------------------------------------------------------ */
+
+/* The preview pages bring their own header and footer, so the site's are hidden there. */
+body:has([data-look]) [data-chrome] {
+  display: none !important;
+}
+body:has([data-look])::before {
+  display: none;
+}
+body:has([data-look="a"]) { background: #171818; }
+body:has([data-look="b"]) { background: #f3efe7; }
+body:has([data-look="c"]) { background: #121010; }
+
+/* Everything below sits in the components layer, so Tailwind utilities on the same element
+   (absolute, h-*, rounded-*) still win, as they do everywhere else on the site. */
+@layer components {
+
+.look {
+  min-height: 100vh;
+  background: var(--lk-bg);
+  color: var(--lk-fg);
+  font-family: var(--lk-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  /* hand the look to the shared components */
+  --color-fg: var(--lk-fg);
+  --color-fg-70: var(--lk-muted-strong);
+  --color-fg-50: var(--lk-muted);
+  --color-cream: var(--lk-strong);
+  --color-cream-70: var(--lk-muted-strong);
+  --color-ink: var(--lk-on-strong);
+  --color-line: var(--lk-line);
+  --color-signal: var(--lk-accent);
+  --color-signal-soft: var(--lk-accent);
+  --font-newsreader: var(--lk-display);
+  --font-inter: var(--lk-body);
+  --font-plex-mono: var(--lk-label-font);
+}
+
+/* ---------------------------------------------------------------- A · STUDIO (Lama-like) */
+.look-a {
+  --lk-bg: #171818;
+  --lk-fg: #f6f1e7;
+  --lk-muted: rgba(246, 241, 231, 0.56);
+  --lk-muted-strong: rgba(246, 241, 231, 0.78);
+  --lk-line: rgba(246, 241, 231, 0.14);
+  --lk-surface: #202121;
+  --lk-strong: #f6f1e7;
+  --lk-on-strong: #171818;
+  --lk-accent: #e4572e;
+  --lk-display: var(--font-look-a);
+  --lk-body: var(--font-look-a);
+  --lk-label-font: var(--font-look-a);
+  --arc-1: rgba(246, 241, 231, 0.18);
+  --arc-2: rgba(246, 241, 231, 0.28);
+  --arc-3: rgba(246, 241, 231, 0.42);
+  --arc-4: rgba(228, 87, 46, 0.9);
+  --cursor-tone: #f6f1e7;
+  --cursor-chip: rgba(23, 24, 24, 0.9);
+}
+.look-a .lk-h1 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; line-height: 0.9; }
+.look-a .lk-h2 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; }
+.look-a .lk-h3 { font-weight: 600; letter-spacing: -0.01em; }
+.look-a .lk-label { font-weight: 600; }
+.look-a .lk-btn { border-radius: 4px; }
+.look-a .lk-btn-ghost { border-radius: 4px; }
+.look-a .lk-tag { border: 1px solid var(--lk-line); border-radius: 3px; }
+.look-a .lk-card { border-radius: 6px; }
+.look-a .lk-photo { border-radius: 4px; }
+
+/* ---------------------------------------------------------------- B · PAPER (editorial, light) */
+.look-b {
+  --lk-bg: #f3efe7;
+  --lk-fg: #151311;
+  --lk-muted: rgba(21, 19, 17, 0.55);
+  --lk-muted-strong: rgba(21, 19, 17, 0.76);
+  --lk-line: rgba(21, 19, 17, 0.14);
+  --lk-surface: #e8e2d6;
+  --lk-strong: #151311;
+  --lk-on-strong: #f3efe7;
+  --lk-accent: #d24c26;
+  --lk-display: var(--font-look-b-display);
+  --lk-body: var(--font-look-b-body);
+  --lk-label-font: var(--font-look-b-body);
+  --arc-1: rgba(21, 19, 17, 0.12);
+  --arc-2: rgba(21, 19, 17, 0.22);
+  --arc-3: rgba(21, 19, 17, 0.36);
+  --arc-4: rgba(210, 76, 38, 0.9);
+  --cursor-tone: #151311;
+  --cursor-chip: rgba(243, 239, 231, 0.94);
+}
+.look-b .lk-h1 { font-weight: 400; letter-spacing: -0.02em; line-height: 0.95; }
+.look-b .lk-h2 { font-weight: 400; letter-spacing: -0.015em; line-height: 1; }
+.look-b .lk-h3 { font-family: var(--lk-display); font-weight: 500; letter-spacing: -0.01em; }
+.look-b .lk-label { font-weight: 600; }
+.look-b .lk-btn, .look-b .lk-btn-ghost { border-radius: 0; }
+.look-b .lk-tag { border-bottom: 1px solid var(--lk-line); padding-left: 0 !important; padding-right: 0 !important; }
+.look-b .lk-card { border-radius: 0; }
+.look-b .lk-photo { border-radius: 0; }
+/* the shared parts were made for dark pages: give their white lines and fills a dark tint */
+.look-b [class*="border-white"] { border-color: var(--lk-line) !important; }
+.look-b [class*="bg-white/"] { background-color: rgba(21, 19, 17, 0.06) !important; }
+.look-b .arc-card { border-color: rgba(21, 19, 17, 0.12) !important; }
+
+/* ---------------------------------------------------------------- C · NIGHT (today's, stripped back) */
+.look-c {
+  --lk-bg: #121010;
+  --lk-fg: #efe7d6;
+  --lk-muted: rgba(239, 231, 214, 0.58);
+  --lk-muted-strong: rgba(239, 231, 214, 0.8);
+  --lk-line: rgba(239, 231, 214, 0.13);
+  --lk-surface: #1d1917;
+  --lk-strong: #efe7d6;
+  --lk-on-strong: #121010;
+  --lk-accent: #f0724a;
+  --lk-display: var(--font-look-c);
+  --lk-body: var(--font-look-c);
+  --lk-label-font: var(--font-look-c);
+  --arc-1: rgba(239, 231, 214, 0.2);
+  --arc-2: rgba(239, 231, 214, 0.34);
+  --arc-3: rgba(240, 114, 74, 0.55);
+  --arc-4: rgba(240, 114, 74, 0.9);
+  --cursor-tone: #efe7d6;
+  --cursor-chip: rgba(18, 16, 16, 0.9);
+}
+.look-c .lk-h1 { font-weight: 600; letter-spacing: -0.035em; line-height: 0.95; }
+.look-c .lk-h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.look-c .lk-h3 { font-weight: 600; letter-spacing: -0.015em; }
+.look-c .lk-label { font-weight: 500; }
+.look-c .lk-btn, .look-c .lk-btn-ghost { border-radius: 999px; }
+.look-c .lk-tag { border: 1px solid var(--lk-line); border-radius: 999px; }
+.look-c .lk-card { border-radius: 22px; }
+.look-c .lk-photo { border-radius: 18px; }
+.look-c .lk-glow {
+  background: radial-gradient(60% 55% at 22% 70%, rgba(240, 114, 74, 0.18), transparent 70%);
+}
+
+/* ---------------------------------------------------------------- shared building blocks */
+.lk-wrap { width: 100%; max-width: 90rem; margin: 0 auto; padding: 0 1.25rem; }
+@media (min-width: 768px) { .lk-wrap { padding: 0 2.5rem; } }
+
+.lk-h1, .lk-h2 { font-family: var(--lk-display), Georgia, serif; color: var(--lk-fg); }
+.lk-h3 { color: var(--lk-fg); }
+.lk-label {
+  font-family: var(--lk-label-font), ui-sans-serif, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lk-muted);
+}
+.lk-body { color: var(--lk-muted-strong); line-height: 1.6; }
+.lk-rule { border-top: 1px solid var(--lk-line); }
+.lk-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lk-accent); }
+
+.lk-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--lk-strong); color: var(--lk-on-strong);
+  padding: 0.95rem 1.4rem; font-size: 14px; font-weight: 600; letter-spacing: -0.005em;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.lk-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+.lk-btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: 1px solid var(--lk-line); color: var(--lk-fg);
+  padding: 0.95rem 1.4rem; font-size: 14px; font-weight: 500;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.lk-btn-ghost:hover { border-color: var(--lk-fg); }
+.lk-link { color: var(--lk-fg); text-decoration: underline; text-decoration-color: var(--lk-line); text-underline-offset: 4px; }
+.lk-link:hover { text-decoration-color: var(--lk-fg); }
+
+.lk-tag { display: inline-flex; align-items: center; padding: 0.3rem 0.55rem; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lk-muted-strong); font-weight: 600; }
+
+.lk-card { background: var(--lk-surface); }
+
+/* Picture placeholder: a calm surface with camera brackets and a plain caption, until the
+   real photo is in. Honest about being empty, without the colour blobs. */
+.lk-photo { position: relative; background: var(--lk-surface); overflow: hidden; }
+.lk-photo .c { position: absolute; width: 14px; height: 14px; border-color: var(--lk-muted); border-style: solid; border-width: 0; }
+.lk-photo .tl { left: 12px; top: 12px; border-left-width: 1.5px; border-top-width: 1.5px; }
+.lk-photo .tr { right: 12px; top: 12px; border-right-width: 1.5px; border-top-width: 1.5px; }
+.lk-photo .bl { left: 12px; bottom: 12px; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.lk-photo .br { right: 12px; bottom: 12px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+.lk-photo .cap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; padding: 0 1.5rem; }
+
+/* FAQ */
+.lk-faq summary { list-style: none; cursor: pointer; }
+.lk-faq summary::-webkit-details-marker { display: none; }
+.lk-faq .plus { transition: transform 0.3s ease; }
+.lk-faq[open] .plus { transform: rotate(45deg); }
+
+/* The drawn line in "How it works" */
+.lk-line-track { background: var(--lk-line); }
+.lk-line-fill { background: var(--lk-accent); }
+
+/* Switcher bar */
+.lk-switch { background: rgba(10, 10, 10, 0.86); color: #f3efe7; backdrop-filter: blur(10px); }
+.lk-switch a[aria-current="page"] { background: #f3efe7; color: #111; }
+}

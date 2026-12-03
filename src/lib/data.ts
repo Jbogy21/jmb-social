@@ -979,6 +979,75 @@ export const faqs = [
   },
 ];
 
+// New FAQ sets from Jackson's answers (3 Dec 2026). The design previews use them; they replace
+// the list above when a design is rolled out. The photo turnaround (48 hours / 7 days / 14) is
+// a suggested standard waiting for Jackson's OK.
+export type FaqItem = { question: string; answer: string };
+
+export const faqSets: { general: FaqItem[]; creative: FaqItem[]; local: FaqItem[] } = {
+  general: [
+    {
+      question: "Who will I actually work with?",
+      answer:
+        "Me, Jackson. I plan, shoot, design and build the work myself, from the first message to the finished job, and I answer every message.",
+    },
+    {
+      question: "Where are you based, and do you travel?",
+      answer:
+        "Billingshurst, West Sussex. I'll travel up to about two hours for a shoot or a meeting, which covers London and most of the South East. Further than that, just ask.",
+    },
+    {
+      question: "How do payments work?",
+      answer:
+        "You pay me directly. The price, and when it's due, are agreed in writing before any work starts, so there are no surprises.",
+    },
+    {
+      question: "How quickly will I hear back?",
+      answer: "Within one to two working days, usually sooner, by WhatsApp or email.",
+    },
+  ],
+  creative: [
+    {
+      question: "Do you shoot video as well as photos?",
+      answer: "Yes, both. A shoot can cover photos and short video for Reels, TikTok or a launch.",
+    },
+    {
+      question: "Who owns the photos?",
+      answer:
+        "We both can use them. Once the shoot is paid for, you can use the photos wherever you like, and I can show them as my work. Anyone in them agrees in writing first.",
+    },
+    {
+      question: "How many edited photos do I get, and how soon?",
+      answer:
+        "There's no small fixed number: you get every good shot, edited. Expect a few favourites within 48 hours and the full set within 7 days. A bigger shoot can take up to 14.",
+    },
+    {
+      question: "Will you get me press coverage or bookings?",
+      answer:
+        "No, and nobody honestly can promise that. I build the press kit, research the right contacts and draft the pitches. Whether anyone replies is up to them, and you approve everything before it's sent.",
+    },
+    {
+      question: "Are you my agent or manager?",
+      answer: "No. I don't act as an agent or manager, and I don't take commission.",
+    },
+  ],
+  local: [
+    {
+      question: "Can you write the words for my website?",
+      answer: "Yes. You give me the facts about your business and I write it in plain words that sound like you.",
+    },
+    {
+      question: "Can you take photos of my business too?",
+      answer: "Yes, for an extra fee, agreed in writing up front.",
+    },
+    {
+      question: "Have you run ads before?",
+      answer:
+        "Not yet: I'm taking on my first ad clients now. I'll be upfront about that, set everything up carefully and report honestly on what the ads do.",
+    },
+  ],
+};
+
 /* -------------------------------------------------------------------------- */
 /*  Work                                                                      */
 /* -------------------------------------------------------------------------- */

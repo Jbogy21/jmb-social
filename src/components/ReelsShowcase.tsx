@@ -7,7 +7,7 @@ import { Button } from "./Button";
 
 // The arch shows the middle Reel first, so the most-watched one (first in the data) goes in the
 // middle, the next to its right, the next to its left, and so on outwards.
-function fanOrder<T>(items: T[]): T[] {
+export function fanOrder<T>(items: T[]): T[] {
   const left: T[] = [];
   const right: T[] = [];
   items.slice(1).forEach((item, i) => (i % 2 === 0 ? right : left).push(item));

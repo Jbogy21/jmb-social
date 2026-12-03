@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-black/25 text-cream backdrop-blur-sm">
+    <footer data-chrome className="border-t border-white/10 bg-black/25 text-cream backdrop-blur-sm">
       <div className="container-edge grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-8 md:py-24">
         <div className="col-span-2 max-w-sm md:col-span-1">
           <StackedLogo />

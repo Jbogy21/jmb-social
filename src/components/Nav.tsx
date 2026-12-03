@@ -41,6 +41,7 @@ export default function Nav() {
 
   return (
     <header
+      data-chrome
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled || open
           ? "border-white/10 bg-[#10130b]/85 backdrop-blur-xl"

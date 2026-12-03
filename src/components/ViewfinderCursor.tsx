@@ -27,8 +27,18 @@ const mouseCapable = () =>
 const isBlocked = (target: EventTarget | null) =>
   Boolean((target as Element | null)?.closest?.("input, textarea, select, [data-no-trail]"));
 
-const toneOf = (target: EventTarget | null) =>
-  (target as Element | null)?.closest?.(".creative-world") ? TONES.creative : TONES.site;
+// A design preview page ([data-look]) sets its own cursor colours with --cursor-tone and
+// --cursor-chip; elsewhere the Creative pages get ember and the rest cream.
+const lookOf = (target: EventTarget | null) => (target as Element | null)?.closest?.("[data-look]") ?? null;
+const toneOf = (target: EventTarget | null) => {
+  const look = lookOf(target);
+  if (look) return getComputedStyle(look).getPropertyValue("--cursor-tone").trim() || TONES.site;
+  return (target as Element | null)?.closest?.(".creative-world") ? TONES.creative : TONES.site;
+};
+const chipOf = (target: EventTarget | null) => {
+  const look = lookOf(target);
+  return (look && getComputedStyle(look).getPropertyValue("--cursor-chip").trim()) || "rgba(16, 19, 11, 0.88)";
+};
 
 // A short name for what a click on this would do. Add data-cursor="WATCH" to name your own.
 const cursorLabel = (el: Element): string => {
@@ -195,6 +205,7 @@ function start() {
     }
     root.style.opacity = "1";
     frame.style.color = toneOf(target);
+    label.style.background = chipOf(target);
     // anything that names its own label (data-cursor) wins over a picture or button inside it
     const el =
       (target as Element | null)?.closest?.("[data-cursor]") ??

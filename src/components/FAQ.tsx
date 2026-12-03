@@ -13,7 +13,7 @@ export default function FAQ({
   const items = faqs.filter((item) => !omit.some((text) => item.question.includes(text)));
 
   return (
-    <section className="border-b border-line py-16 sm:py-24 md:py-32">
+    <section id="faq" className="border-b border-line py-16 sm:py-24 md:py-32">
       <div className="container-edge grid gap-10 md:grid-cols-12 md:gap-8">
         <RevealOnScroll className="md:col-span-4">
           <SectionLabel index={index} label="Questions" />
