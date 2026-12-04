@@ -1,16 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/data";
-import { SERVICES, lp, type Look } from "./site";
+import { SERVICES } from "./site";
 
 // The full-screen menu behind the three-line button, Lama Lama style: the main pages large on
 // the left, every service listed under "What I do", and the ways to get in touch.
-export default function Menu({ look }: { look: Look }) {
+export default function Menu() {
   const pathname = usePathname();
   // The menu belongs to the page it was opened on, so changing page closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
+  // Where the header ends when the menu opens (lower while the offer bar above it is in view).
+  const [top, setTop] = useState(72);
   const open = openOn === pathname;
 
   useEffect(() => {
@@ -27,21 +30,25 @@ export default function Menu({ look }: { look: Look }) {
   }, [open]);
 
   const main = [
-    { label: "Home", href: lp(look) },
-    { label: "Work", href: lp(look, "/work") },
-    { label: "What I do", href: lp(look, "/services") },
-    { label: "Creative", href: lp(look, "/creative") },
-    { label: "Local business", href: lp(look, "/local-business") },
-    { label: "About", href: lp(look, "/about") },
-    { label: "FAQ", href: lp(look, "/faq") },
-    { label: "Contact", href: lp(look, "/contact") },
+    { label: "Home", href: "/" },
+    { label: "Work", href: "/work" },
+    { label: "What I do", href: "/services" },
+    { label: "Creative", href: "/creative" },
+    { label: "Local business", href: "/local-business" },
+    { label: "About", href: "/about" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={(event) => {
+          const header = event.currentTarget.closest("header");
+          if (header) setTop(Math.max(0, Math.round(header.getBoundingClientRect().bottom)));
+          setOpenOn(open ? null : pathname);
+        }}
         aria-expanded={open}
         aria-controls="site-menu"
         className="lk-menu-btn relative z-[85] flex items-center gap-3 px-4 py-2.5 text-[13px] font-semibold"
@@ -59,7 +66,8 @@ export default function Menu({ look }: { look: Look }) {
         aria-modal="true"
         aria-label="Menu"
         data-open={open}
-        className="lk-menu fixed inset-x-0 bottom-0 top-[72px] z-[80] overflow-y-auto overscroll-contain"
+        className="lk-menu fixed inset-x-0 bottom-0 z-[80] overflow-y-auto overscroll-contain"
+        style={{ top }}
         inert={!open}
       >
         <div className="lk-wrap grid min-h-full gap-12 pb-12 pt-10 md:grid-cols-12 md:pt-14">
@@ -69,14 +77,14 @@ export default function Menu({ look }: { look: Look }) {
                 const current = pathname === item.href;
                 return (
                   <li key={item.label} className="lk-menu-item" style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}>
-                    <a
+                    <Link
                       href={item.href}
                       aria-current={current ? "page" : undefined}
                       className={`lk-h2 group flex items-baseline gap-4 py-1.5 text-[11vw] md:text-[4.6vw] xl:text-[4.2rem] ${current ? "" : "opacity-80 hover:opacity-100"}`}
                     >
                       {current && <span className="lk-dot -translate-y-[0.4em]" aria-hidden="true" />}
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -88,10 +96,10 @@ export default function Menu({ look }: { look: Look }) {
               <ul className="mt-4">
                 {SERVICES.map((s) => (
                   <li key={s.slug}>
-                    <a href={lp(look, `/services/${s.slug}`)} className="lk-rule flex items-center justify-between gap-4 py-3 text-[15px] hover:opacity-80">
+                    <Link href={`/services/${s.slug}`} className="lk-rule flex items-center justify-between gap-4 py-3 text-[15px] hover:opacity-80">
                       {s.name}
                       <span aria-hidden="true">→</span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

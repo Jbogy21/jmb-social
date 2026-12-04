@@ -23,11 +23,12 @@ export default function PageTransition({ names }: { names: Record<string, string
       const link = (event.target as Element | null)?.closest?.("a");
       if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
       const url = new URL(link.href, window.location.href);
-      if (url.origin !== window.location.origin || !url.pathname.startsWith("/design/")) return;
+      if (url.origin !== window.location.origin) return;
+      if (/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.startsWith("/api/")) return; // files, not pages
       if (url.pathname === window.location.pathname) return; // same page: let the anchor scroll
       event.preventDefault();
       event.stopPropagation();
-      const key = url.pathname.split("/").slice(3).join("/");
+      const key = url.pathname.replace(/^\/|\/$/g, "");
       setLabel(names[key] ?? names[key.split("/")[0]] ?? "");
       setTarget(url.pathname);
       window.setTimeout(() => router.push(url.pathname + url.search + url.hash), COVER_MS);

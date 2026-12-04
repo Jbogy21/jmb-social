@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "./Button";
 import {
@@ -22,6 +22,14 @@ const inputClasses =
 
 export default function ContactForm({ offerActive = false }: { offerActive?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
+  // The thank-you note is much shorter than the form, so bring it into view once sent.
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status !== "success" || !sentRef.current) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sentRef.current.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+    sentRef.current.focus({ preventScroll: true });
+  }, [status]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [picked, setPicked] = useState<string[] | null>(null);
 
@@ -119,10 +127,10 @@ export default function ContactForm({ offerActive = false }: { offerActive?: boo
 
   if (status === "success") {
     return (
-      <div className="border border-line bg-surface-2 px-8 py-16 text-center">
+      <div ref={sentRef} tabIndex={-1} role="status" className="border border-line bg-surface-2 px-8 py-16 text-center outline-none">
         <p className="font-mono-label text-xs text-fg-70">Enquiry sent</p>
         <h3 className="font-display mt-4 text-3xl font-medium text-fg">
-          Thanks — that&apos;s with us.
+          Thanks, that&apos;s with me.
         </h3>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-fg-70">
           I read every enquiry myself and reply within one to two working

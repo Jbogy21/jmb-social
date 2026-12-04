@@ -1,19 +1,18 @@
 import { faqs, faqSets, pressOffer, siteConfig, type FaqItem } from "@/lib/data";
 
-// The new multi-page site, previewed under /design/a and /design/c (A Studio, C Night).
-// Every link inside it goes through `lp` so switching look keeps you on the same page.
+// Services, FAQ groups and page names for the site. Pages and blocks read from here.
 
-export type Look = "a" | "c";
+// "Schedule a call": the booking calendar once there is one, otherwise the contact form.
+export const callHref = () => siteConfig.bookingUrl || "/contact?for=call";
 
-export const LOOKS: { id: Look; name: string; note: string }[] = [
-  { id: "a", name: "Studio", note: "Dark, one Swiss-style grotesk, bold capitals" },
-  { id: "c", name: "Night", note: "Dark, softer grotesk, rounded" },
-];
-
-export const lp = (look: Look, path = "/") => `/design/${look}${path === "/" ? "" : path}`;
-
-// "Schedule a call": the booking calendar once there is one, otherwise this site's contact form.
-export const callHref = (look: Look) => siteConfig.bookingUrl || lp(look, "/contact?for=call");
+// The arch shows the middle Reel first, so the most-watched one (first in the data) goes in the
+// middle, the next to its right, the next to its left, and so on outwards.
+export function fanOrder<T>(items: T[]): T[] {
+  const left: T[] = [];
+  const right: T[] = [];
+  items.slice(1).forEach((item, i) => (i % 2 === 0 ? right : left).push(item));
+  return items.length ? [...left.reverse(), items[0], ...right] : items;
+}
 
 // ------------------------------------------------------------------------------ services
 
@@ -236,6 +235,7 @@ export const SIDES = [
 // Names shown on the loading screen between pages.
 export const PAGE_NAMES: Record<string, string> = {
   "": "Home",
+  privacy: "Privacy",
   work: "Work",
   services: "What I do",
   creative: "Creative",

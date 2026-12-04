@@ -1,19 +1,12 @@
 /* ------------------------------------------------------------------------------------------
-   The new multi-page site in two design directions, compared on /design/a and /design/c.
-   The pages are shared (src/app/design/[look]); each look only changes these tokens and a
-   few rules. The shared components inside (Reels arch, scroll sections, scroll line) pick the
-   look up through the same colour and font variables the rest of the site uses.
+   The site's look ("Night"): dark #121010, cream text, one ember accent, Host Grotesk for
+   everything, rounded buttons. Pages and blocks use the lk-* classes below; the shared
+   components (Reels arch, scroll sections, scroll line, contact form) pick the look up through
+   the colour and font variables that .look remaps.
    ------------------------------------------------------------------------------------------ */
 
-/* The preview pages bring their own header and footer, so the site's are hidden there. */
-body:has([data-look]) [data-chrome] {
-  display: none !important;
-}
-body:has([data-look])::before {
-  display: none;
-}
-body:has([data-look="a"]) { background: #171818; }
-body:has([data-look="c"]) { background: #121010; }
+html { background: #121010; }
+body::before { display: none; }
 
 /* Everything below sits in the components layer, so Tailwind utilities on the same element
    (absolute, h-*, rounded-*) still win, as they do everywhere else on the site. */
@@ -36,6 +29,11 @@ body:has([data-look="c"]) { background: #121010; }
   --color-line: var(--lk-line);
   --color-signal: var(--lk-accent);
   --color-signal-soft: var(--lk-accent);
+  --color-signal-deep: var(--lk-accent);
+  --color-surface: var(--lk-bg);
+  --color-green: var(--lk-on-strong);
+  --color-green-deep: var(--lk-on-strong);
+  --color-sage: var(--lk-muted-strong);
   --font-newsreader: var(--lk-display);
   --font-inter: var(--lk-body);
   --font-plex-mono: var(--lk-label-font);
@@ -45,38 +43,7 @@ body:has([data-look="c"]) { background: #121010; }
   --font-mono: var(--lk-label-font);
 }
 
-/* ---------------------------------------------------------------- A · STUDIO (Lama-like) */
-.look-a {
-  --lk-bg: #171818;
-  --lk-fg: #f6f1e7;
-  --lk-muted: rgba(246, 241, 231, 0.56);
-  --lk-muted-strong: rgba(246, 241, 231, 0.78);
-  --lk-line: rgba(246, 241, 231, 0.14);
-  --lk-surface: #202121;
-  --lk-strong: #f6f1e7;
-  --lk-on-strong: #171818;
-  --lk-accent: #e4572e;
-  --lk-display: var(--font-look-a);
-  --lk-body: var(--font-look-a);
-  --lk-label-font: var(--font-look-a);
-  --arc-1: rgba(246, 241, 231, 0.18);
-  --arc-2: rgba(246, 241, 231, 0.28);
-  --arc-3: rgba(246, 241, 231, 0.42);
-  --arc-4: rgba(228, 87, 46, 0.9);
-  --cursor-tone: #f6f1e7;
-  --cursor-chip: rgba(23, 24, 24, 0.9);
-}
-.look-a .lk-h1 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; line-height: 0.9; }
-.look-a .lk-h2 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; }
-.look-a .lk-h3 { font-weight: 600; letter-spacing: -0.01em; }
-.look-a .lk-label { font-weight: 600; }
-.look-a .lk-btn { border-radius: 4px; }
-.look-a .lk-btn-ghost { border-radius: 4px; }
-.look-a .lk-tag { border: 1px solid var(--lk-line); border-radius: 3px; }
-.look-a .lk-card { border-radius: 6px; }
-.look-a .lk-photo { border-radius: 4px; }
-
-/* ---------------------------------------------------------------- C · NIGHT (today's, stripped back) */
+/* ---------------------------------------------------------------- tokens */
 .look-c {
   --lk-bg: #121010;
   --lk-fg: #efe7d6;
@@ -195,7 +162,6 @@ body:has([data-look="c"]) { background: #121010; }
 .lk-menu[data-open="true"] .lk-menu-item { opacity: 1; transform: none; }
 .lk-menu-btn { border: 1px solid var(--lk-line); color: var(--lk-fg); background: var(--lk-bg); transition: border-color 0.25s ease; }
 .lk-menu-btn:hover { border-color: var(--lk-fg); }
-.look-a .lk-menu-btn { border-radius: 4px; }
 .look-c .lk-menu-btn { border-radius: 999px; }
 
 /* ---------------------------------------------------------------- entrances and hovers */

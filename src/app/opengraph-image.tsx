@@ -14,21 +14,21 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#333d22",
-          color: "#f3eee0",
+          background: "#121010",
+          color: "#efe7d6",
           padding: "72px",
-          fontFamily: "Georgia, serif",
+          fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", fontSize: 34, letterSpacing: "0.08em" }}>
-          JMB <span style={{ color: "#a7ab8f", marginLeft: 14 }}>SOCIAL</span>
+          JMB <span style={{ color: "#f0724a", marginLeft: 14 }}>SOCIAL</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ display: "flex", fontSize: 64, lineHeight: 1.1, maxWidth: 980 }}>
+          <div style={{ display: "flex", fontSize: 84, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, maxWidth: 1000 }}>
             Be impossible to ignore.
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#a7ab8f", fontFamily: "sans-serif" }}>
-            Creative direction · PR · Photography · Websites · Ads — {siteConfig.location}
+          <div style={{ display: "flex", fontSize: 26, color: "rgba(239, 231, 214, 0.7)" }}>
+            {siteConfig.descriptor} · Billingshurst, West Sussex
           </div>
         </div>
       </div>

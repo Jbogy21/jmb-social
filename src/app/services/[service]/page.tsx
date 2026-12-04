@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -16,8 +17,8 @@ import {
   ServiceRows,
   Steps,
   WorkRows,
-} from "@/components/design/blocks";
-import { callHref, SERVICES, SIDES, lp, type Look } from "@/components/design/site";
+} from "@/components/site/blocks";
+import { callHref, SERVICES, SIDES } from "@/components/site/site";
 import { projects } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -29,10 +30,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ service: string }> }): Promise<Metadata> {
   const { service } = await params;
   const s = SERVICES.find((x) => x.slug === service);
-  return { title: `${s?.name ?? "What I do"} (preview)` };
+  if (!s) return {};
+  return { title: s.name, description: `${s.headline} ${s.intro}`.slice(0, 300), alternates: { canonical: `/services/${s.slug}` } };
 }
 
-function Feature({ look, feature }: { look: Look; feature: NonNullable<(typeof SERVICES)[number]["feature"]> }) {
+function Feature({ feature }: { feature: NonNullable<(typeof SERVICES)[number]["feature"]> }) {
   if (feature === "reels") return <ReelsBlock title="Reels for a local garage." />;
   const wrap = (label: string, title: string, side: string, body: ReactNode) => (
     <section className="lk-rule py-20 md:py-28">
@@ -64,21 +66,20 @@ function Feature({ look, feature }: { look: Look; feature: NonNullable<(typeof S
         "Websites",
         "Sites I've built.",
         "Open one to see the brief and the build.",
-        <WorkRows look={look} list={projects.filter((p) => p.status === "client" && p.categories.includes("WEB"))} />,
+        <WorkRows list={projects.filter((p) => p.status === "client" && p.categories.includes("WEB"))} />,
       );
     case "concepts":
       return wrap(
         "Concepts",
         "How I'd approach it.",
         "Concepts, labelled as concepts, until there's client work to show.",
-        <WorkRows look={look} list={projects.filter((p) => p.status === "concept")} drift={false} />,
+        <WorkRows list={projects.filter((p) => p.status === "concept")} drift={false} />,
       );
   }
 }
 
-export default async function ServicePage({ params }: { params: Promise<{ look: string; service: string }> }) {
-  const { look: lookParam, service } = await params;
-  const look = lookParam as Look;
+export default async function ServicePage({ params }: { params: Promise<{ service: string }> }) {
+  const { service } = await params;
   const s = SERVICES.find((x) => x.slug === service);
   if (!s) notFound();
   const side = SIDES.find((x) => x.id === s.side);
@@ -86,10 +87,10 @@ export default async function ServicePage({ params }: { params: Promise<{ look: 
 
   return (
     <>
-      <PageHero look={look} label={`What I do · ${s.name}`} title={s.headline} intro={s.intro}>
+      <PageHero label={`What I do · ${s.name}`} title={s.headline} intro={s.intro}>
         <Buttons>
-          <a href={lp(look, "/contact")} className="lk-btn">Start a project</a>
-          <a href={callHref(look)} className="lk-btn-ghost">Schedule a call</a>
+          <Link href="/contact" className="lk-btn">Start a project</Link>
+          <a href={callHref()} className="lk-btn-ghost">Schedule a call</a>
         </Buttons>
       </PageHero>
 
@@ -99,9 +100,9 @@ export default async function ServicePage({ params }: { params: Promise<{ look: 
             <p className="lk-label">Who it&rsquo;s for</p>
             <p className="lk-h3 mt-5 text-2xl leading-snug">{s.forWho}</p>
             {side && side.id !== "digital" && (
-              <a href={lp(look, side.path)} className="lk-link mt-6 inline-block text-sm">
+              <Link href={side.path} className="lk-link mt-6 inline-block text-sm">
                 The {side.id === "creative" ? "creative" : "local business"} side
-              </a>
+              </Link>
             )}
           </RevealOnScroll>
           <div className="md:col-span-8">
@@ -113,7 +114,7 @@ export default async function ServicePage({ params }: { params: Promise<{ look: 
         </div>
       </section>
 
-      {s.feature && <Feature look={look} feature={s.feature} />}
+      {s.feature && <Feature feature={s.feature} />}
 
       <section className="lk-rule py-20 md:py-28">
         <div className="lk-wrap grid gap-10 md:grid-cols-12">
@@ -136,18 +137,18 @@ export default async function ServicePage({ params }: { params: Promise<{ look: 
 
       <Steps />
 
-      <FaqSection look={look} items={s.faq} />
+      <FaqSection items={s.faq} />
 
       <section className="lk-rule py-20 md:py-28">
         <div className="lk-wrap">
-          <SectionHead label="Also" title="Everything else I do." side={<a href={lp(look, "/services")} className="lk-link">What I do</a>} />
+          <SectionHead label="Also" title="Everything else I do." side={<Link href="/services" className="lk-link">What I do</Link>} />
           <div className="mt-10">
-            <ServiceRows look={look} list={others} />
+            <ServiceRows list={others} />
           </div>
         </div>
       </section>
 
-      <ContactBand look={look} />
+      <ContactBand />
     </>
   );
 }

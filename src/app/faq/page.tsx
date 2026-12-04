@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import { ContactBand, FaqList, PageHero } from "@/components/design/blocks";
-import { ALL_FAQ_GROUPS, type Look } from "@/components/design/site";
+import { ContactBand, FaqList, PageHero } from "@/components/site/blocks";
+import { ALL_FAQ_GROUPS } from "@/components/site/site";
 
-export const metadata: Metadata = { title: "FAQ (preview)" };
+export const metadata: Metadata = {
+  title: "FAQ",
+  description:
+    "Straight answers about working with JMB Social: payments, timings, travel, who owns the photos and the website, and what happens after launch.",
+  alternates: { canonical: "/faq" },
+};
 
 const idOf = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "");
 
-export default async function FaqPage({ params }: { params: Promise<{ look: string }> }) {
-  const look = (await params).look as Look;
+export default function FaqPage() {
   return (
     <>
       <PageHero
-        look={look}
+       
         label="FAQ"
         title="Good questions, straight answers."
         intro="How working with me works: payments, timings, photos, websites and more. If yours isn't here, just ask."
@@ -46,7 +50,7 @@ export default async function FaqPage({ params }: { params: Promise<{ look: stri
         </div>
       </section>
 
-      <ContactBand look={look} title="Still wondering?" />
+      <ContactBand title="Still wondering?" />
     </>
   );
 }

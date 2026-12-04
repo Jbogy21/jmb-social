@@ -1,26 +1,19 @@
-import SectionLabel from "@/components/SectionLabel";
-import { Button } from "@/components/Button";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="py-24 md:py-36">
-      <div className="container-edge">
-        <SectionLabel label="Error 404" />
-        <h1 className="font-display mt-6 max-w-3xl text-5xl font-medium leading-[1.05] text-fg sm:text-6xl md:text-7xl">
-          This page has wandered off.
-        </h1>
-        <p className="mt-8 max-w-md text-lg leading-relaxed text-fg-70">
-          The link may be old or mistyped. Here are the places most people are
-          looking for.
+    <section className="lk-glow">
+      <div className="lk-wrap pb-28 pt-20 md:pb-40 md:pt-32">
+        <p className="lk-label flex items-center gap-2.5">
+          <span className="lk-dot" aria-hidden="true" />
+          Error 404
         </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Button href="/">Back to home</Button>
-          <Button href="/work" variant="secondary">
-            See the work
-          </Button>
-          <Button href="/contact" variant="secondary">
-            Get in touch
-          </Button>
+        <h1 className="lk-h1 mt-6 max-w-4xl text-[12vw] md:text-[6.6vw] xl:text-[6rem]">This page has wandered off.</h1>
+        <p className="lk-body mt-8 max-w-md text-lg">The link may be old or mistyped. These are the places most people are after.</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/" className="lk-btn">Back to home</Link>
+          <Link href="/work" className="lk-btn-ghost">See the work</Link>
+          <Link href="/contact" className="lk-btn-ghost">Get in touch</Link>
         </div>
       </div>
     </section>

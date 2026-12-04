@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import SectionLabel from "@/components/SectionLabel";
 import { siteConfig } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ const sections = [
   {
     title: "Who I am",
     body: [
-      `JMB Social is a UK web, content and advertising studio run by Jackson Booker. If you have any questions about this notice or your information, contact ${siteConfig.email} or ${siteConfig.phone}.`,
+      `JMB Social is a founder-led Creative & Growth Studio in Billingshurst, West Sussex, run by Jackson Booker. If you have any questions about this notice or your information, contact ${siteConfig.email} or ${siteConfig.phone}.`,
     ],
   },
   {
@@ -62,24 +61,25 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <section className="py-20 md:py-28">
-      <div className="container-edge grid gap-12 md:grid-cols-12 md:gap-8">
+    <section className="pb-24 pt-14 md:pb-32 md:pt-24">
+      <div className="lk-wrap grid gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
-          <SectionLabel label="Privacy" />
-          <h1 className="font-display mt-6 text-5xl font-medium leading-[1.05] text-fg sm:text-6xl">
-            Privacy notice.
-          </h1>
-          <p className="font-mono-label mt-8 text-[11px] text-fg-70">Last updated 27 October 2026</p>
+          <p className="lk-label flex items-center gap-2.5">
+            <span className="lk-dot" aria-hidden="true" />
+            Privacy
+          </p>
+          <h1 className="lk-h1 mt-6 text-5xl md:text-6xl">Privacy notice.</h1>
+          <p className="lk-label mt-8">Last updated 4 December 2026</p>
         </div>
 
         <div className="md:col-span-8">
-          <div className="max-w-2xl border-t border-line">
+          <div className="max-w-2xl">
             {sections.map((section) => (
-              <section key={section.title} className="border-b border-line py-8">
-                <h2 className="font-display text-2xl font-medium text-fg">{section.title}</h2>
+              <section key={section.title} className="lk-rule py-8">
+                <h2 className="lk-h3 text-2xl">{section.title}</h2>
                 <div className="mt-4 flex flex-col gap-3">
                   {section.body.map((paragraph) => (
-                    <p key={paragraph} className="text-base leading-relaxed text-fg-70">
+                    <p key={paragraph} className="lk-body text-base">
                       {paragraph}
                     </p>
                   ))}

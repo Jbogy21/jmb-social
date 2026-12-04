@@ -13,12 +13,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#333d22",
-          color: "#f3eee0",
+          background: "#121010",
+          color: "#efe7d6",
           fontSize: 30,
           fontWeight: 700,
           letterSpacing: "-0.02em",
-          fontFamily: "Georgia, serif",
+          fontFamily: "sans-serif",
         }}
       >
         JMB

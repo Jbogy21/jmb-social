@@ -1,9 +1,9 @@
+import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import ReelsArc from "../ReelsArc";
 import RevealOnScroll from "../RevealOnScroll";
 import ScrollLine from "../ScrollLine";
-import { fanOrder } from "../ReelsShowcase";
 import { ScrollDrift } from "./ScrollMotion";
 import {
   firstProjectsOffer,
@@ -18,12 +18,12 @@ import {
   type FaqItem,
   type Project,
 } from "@/lib/data";
-import { SERVICES, SIDES, callHref, lp, type Look } from "./site";
+import { SERVICES, SIDES, callHref, fanOrder } from "./site";
 
 // Building blocks shared by every page of the new site. Colours, fonts and corner shapes come
-// from the look (src/app/design/looks.css), so the same blocks serve A and C.
+// from the tokens in src/app/site.css.
 
-export const big = (look: Look) => (look === "a" ? "text-[12vw] md:text-[7.2vw] xl:text-[6.6rem]" : "text-[12vw] md:text-[6.6vw] xl:text-[6rem]");
+export const big = "text-[12vw] md:text-[6.6vw] xl:text-[6rem]";
 export const mid = "text-4xl md:text-6xl";
 
 // ------------------------------------------------------------------------------ pictures
@@ -94,26 +94,24 @@ export function shotsFor(p: Project, max = 4): Shot[] {
 // ------------------------------------------------------------------------------ headings
 
 export function PageHero({
-  look,
   label,
   title,
   intro,
   children,
 }: {
-  look: Look;
   label: string;
   title: string;
   intro?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className={`relative pb-14 pt-14 md:pb-20 md:pt-24 ${look === "c" ? "lk-glow" : ""}`}>
+    <section className="relative pb-14 pt-14 md:pb-20 md:pt-24 lk-glow">
       <div className="lk-wrap">
         <p className="lk-label lk-rise flex items-center gap-2.5">
           <span className="lk-dot" aria-hidden="true" />
           {label}
         </p>
-        <h1 className={`lk-h1 lk-rise mt-6 max-w-6xl [animation-delay:80ms] ${big(look)}`}>{title}</h1>
+        <h1 className={`lk-h1 lk-rise mt-6 max-w-6xl [animation-delay:80ms] ${big}`}>{title}</h1>
         {intro && <p className="lk-body lk-rise mt-8 max-w-2xl text-lg [animation-delay:160ms] md:text-xl">{intro}</p>}
         {children && <div className="lk-rise [animation-delay:240ms]">{children}</div>}
       </div>
@@ -138,10 +136,10 @@ export function Buttons({ children }: { children: ReactNode }) {
 }
 
 // Two lines of big words that slide in opposite directions as you scroll past.
-export function ScrollBand({ look }: { look: Look }) {
+export function ScrollBand() {
   const names = SERVICES.map((s) => s.name);
   const line = (list: string[]) => (
-    <p className={`lk-h2 flex shrink-0 gap-[0.6em] whitespace-nowrap ${look === "a" ? "uppercase" : ""} text-[13vw] md:text-[8vw] xl:text-[7.4rem]`}>
+    <p className="lk-h2 flex shrink-0 gap-[0.6em] whitespace-nowrap text-[13vw] md:text-[8vw] xl:text-[7.4rem]">
       {list.map((n, i) => (
         <span key={`${n}${i}`} className="flex items-center gap-[0.6em]">
           {n}
@@ -159,9 +157,9 @@ export function ScrollBand({ look }: { look: Look }) {
         <div className="-ml-[60vw] mt-2 flex opacity-30">{line([...names].reverse().concat([...names].reverse()))}</div>
       </ScrollDrift>
       <div className="lk-wrap mt-10 flex justify-end">
-        <a href={lp(look, "/services")} className="lk-btn-ghost">
+        <Link href="/services" className="lk-btn-ghost">
           Everything I do <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </section>
   );
@@ -169,7 +167,7 @@ export function ScrollBand({ look }: { look: Look }) {
 
 // ------------------------------------------------------------------------------ work
 
-export function WorkRows({ look, list, drift = true }: { look: Look; list: Project[]; drift?: boolean }) {
+export function WorkRows({ list, drift = true }: { list: Project[]; drift?: boolean }) {
   return (
     <ul>
       {list.map((p, i) => {
@@ -185,7 +183,7 @@ export function WorkRows({ look, list, drift = true }: { look: Look; list: Proje
         );
         return (
           <li key={p.slug}>
-            <a href={lp(look, `/work/${p.slug}`)} className="lk-row lk-rule group grid gap-4 py-7 md:grid-cols-12 md:items-center md:py-9">
+            <Link href={`/work/${p.slug}`} className="lk-row lk-rule group grid gap-4 py-7 md:grid-cols-12 md:items-center md:py-9">
               <div className="md:col-span-4">
                 <p className="lk-h3 text-2xl transition-transform duration-300 group-hover:translate-x-1.5">
                   {p.client === "Concept" ? p.industry : p.client}
@@ -207,7 +205,7 @@ export function WorkRows({ look, list, drift = true }: { look: Look; list: Proje
                   strip
                 )}
               </div>
-            </a>
+            </Link>
           </li>
         );
       })}
@@ -256,7 +254,7 @@ export function ReelsBlock({ title = "Reels for a local garage." }: { title?: st
 
 // ------------------------------------------------------------------------------ services
 
-export function ServiceCards({ look, side }: { look: Look; side?: "creative" | "local" | "digital" }) {
+export function ServiceCards({ side }: { side?: "creative" | "local" | "digital" }) {
   const groups = side ? SIDES.filter((s) => s.id === side) : SIDES;
   return (
     <div className="flex flex-col gap-14">
@@ -266,14 +264,14 @@ export function ServiceCards({ look, side }: { look: Look; side?: "creative" | "
             <RevealOnScroll className="lk-rule flex items-baseline justify-between gap-4 pt-4">
               <p className="lk-label">{group.name}</p>
               {group.id !== "digital" && (
-                <a href={lp(look, group.path)} className="lk-link text-sm">The {group.id === "creative" ? "creative" : "local business"} side</a>
+                <Link href={group.path} className="lk-link text-sm">The {group.id === "creative" ? "creative" : "local business"} side</Link>
               )}
             </RevealOnScroll>
           )}
           <div className={`mt-6 grid gap-4 ${SERVICES.filter((s) => s.side === group.id).length > 1 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
             {SERVICES.filter((s) => s.side === group.id).map((s, i) => (
               <RevealOnScroll key={s.slug} delay={i * 70}>
-                <a href={lp(look, `/services/${s.slug}`)} className="lk-card lk-lift group flex h-full flex-col justify-between gap-8 p-6 md:p-7">
+                <Link href={`/services/${s.slug}`} className="lk-card lk-lift group flex h-full flex-col justify-between gap-8 p-6 md:p-7">
                   <div>
                     <h3 className="lk-h3 text-2xl">{s.name}</h3>
                     <p className="lk-body mt-3 text-[15px]">{s.short}</p>
@@ -281,7 +279,7 @@ export function ServiceCards({ look, side }: { look: Look; side?: "creative" | "
                   <span className="lk-label flex items-center gap-2 !text-[var(--lk-fg)]">
                     More <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
-                </a>
+                </Link>
               </RevealOnScroll>
             ))}
           </div>
@@ -292,21 +290,21 @@ export function ServiceCards({ look, side }: { look: Look; side?: "creative" | "
 }
 
 // The big "What I do" list: one row per service, the name large, sliding on hover.
-export function ServiceRows({ look, list = SERVICES, start = 1 }: { look: Look; list?: typeof SERVICES; start?: number }) {
+export function ServiceRows({ list = SERVICES, start = 1 }: { list?: typeof SERVICES; start?: number }) {
   return (
     <ul>
       {list.map((s, i) => (
         <li key={s.slug}>
-          <a href={lp(look, `/services/${s.slug}`)} className="lk-rule group grid items-baseline gap-3 py-7 md:grid-cols-12 md:gap-8 md:py-9">
+          <Link href={`/services/${s.slug}`} className="lk-rule group grid items-baseline gap-3 py-7 md:grid-cols-12 md:gap-8 md:py-9">
             <span className="lk-label md:col-span-1">{String(start + i).padStart(2, "0")}</span>
-            <span className={`lk-h2 text-[10vw] transition-transform duration-500 group-hover:translate-x-3 md:col-span-6 md:text-[4.6vw] xl:text-[4.2rem] ${look === "a" ? "uppercase" : ""}`}>
+            <span className="lk-h2 text-[10vw] transition-transform duration-500 group-hover:translate-x-3 md:col-span-6 md:text-[4.6vw] xl:text-[4.2rem]">
               {s.name}
             </span>
             <span className="lk-body text-[15px] md:col-span-4">{s.short}</span>
             <span aria-hidden="true" className="hidden text-2xl transition-transform duration-300 group-hover:translate-x-1 md:col-span-1 md:block md:justify-self-end">
               →
             </span>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -471,14 +469,14 @@ export function FaqList({ items }: { items: FaqItem[] }) {
   );
 }
 
-export function FaqSection({ look, items, title = "Good questions." }: { look: Look; items: FaqItem[]; title?: string }) {
+export function FaqSection({ items, title = "Good questions." }: { items: FaqItem[]; title?: string }) {
   return (
     <section className="lk-rule py-20 md:py-28">
       <div className="lk-wrap grid gap-10 md:grid-cols-12">
         <RevealOnScroll className="md:col-span-4">
           <p className="lk-label">FAQ</p>
           <h2 className="lk-h2 mt-4 text-4xl md:text-5xl">{title}</h2>
-          <a href={lp(look, "/faq")} className="lk-link mt-6 inline-block text-sm">All questions</a>
+          <Link href="/faq" className="lk-link mt-6 inline-block text-sm">All questions</Link>
         </RevealOnScroll>
         <div className="md:col-span-8">
           <FaqList items={items} />
@@ -490,19 +488,19 @@ export function FaqSection({ look, items, title = "Good questions." }: { look: L
 
 // ------------------------------------------------------------------------------ contact
 
-export function ContactBand({ look, title = "Got something in mind?" }: { look: Look; title?: string }) {
+export function ContactBand({ title = "Got something in mind?" }: { title?: string }) {
   return (
     <section className="lk-rule py-24 md:py-36">
       <div className="lk-wrap">
         <RevealOnScroll>
-          <h2 className={`lk-h2 max-w-5xl ${look === "a" ? "text-[12vw] md:text-[7vw] xl:text-[6.6rem]" : "text-[12vw] md:text-[6.4vw] xl:text-[6rem]"}`}>{title}</h2>
+          <h2 className="lk-h2 max-w-5xl text-[12vw] md:text-[6.4vw] xl:text-[6rem]">{title}</h2>
           <p className="lk-body mt-8 max-w-xl text-lg">
             Tell me what you&rsquo;re making and where it needs to land. I&rsquo;ll come back within one to two working
             days.
           </p>
           <Buttons>
-            <a href={lp(look, "/contact")} className="lk-btn">Start a project</a>
-            <a href={callHref(look)} className="lk-btn-ghost">Schedule a call</a>
+            <Link href="/contact" className="lk-btn">Start a project</Link>
+            <a href={callHref()} className="lk-btn-ghost">Schedule a call</a>
             <a href={siteConfig.whatsappHref} target="_blank" rel="noopener noreferrer" className="lk-btn-ghost">
               WhatsApp {siteConfig.phone}
             </a>
