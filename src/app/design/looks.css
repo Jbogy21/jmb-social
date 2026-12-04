@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------------------------------
-   Three design directions for JMB Social, compared side by side on /design/a, /b and /c.
-   One shared page structure (DesignPreview.tsx); each look only changes these tokens and a
+   The new multi-page site in two design directions, compared on /design/a and /design/c.
+   The pages are shared (src/app/design/[look]); each look only changes these tokens and a
    few rules. The shared components inside (Reels arch, scroll sections, scroll line) pick the
    look up through the same colour and font variables the rest of the site uses.
    ------------------------------------------------------------------------------------------ */
@@ -13,7 +13,6 @@ body:has([data-look])::before {
   display: none;
 }
 body:has([data-look="a"]) { background: #171818; }
-body:has([data-look="b"]) { background: #f3efe7; }
 body:has([data-look="c"]) { background: #121010; }
 
 /* Everything below sits in the components layer, so Tailwind utilities on the same element
@@ -40,6 +39,10 @@ body:has([data-look="c"]) { background: #121010; }
   --font-newsreader: var(--lk-display);
   --font-inter: var(--lk-body);
   --font-plex-mono: var(--lk-label-font);
+  /* the site sets these from the three above at the root, so they need setting again here */
+  --font-display: var(--lk-display);
+  --font-sans: var(--lk-body);
+  --font-mono: var(--lk-label-font);
 }
 
 /* ---------------------------------------------------------------- A · STUDIO (Lama-like) */
@@ -72,40 +75,6 @@ body:has([data-look="c"]) { background: #121010; }
 .look-a .lk-tag { border: 1px solid var(--lk-line); border-radius: 3px; }
 .look-a .lk-card { border-radius: 6px; }
 .look-a .lk-photo { border-radius: 4px; }
-
-/* ---------------------------------------------------------------- B · PAPER (editorial, light) */
-.look-b {
-  --lk-bg: #f3efe7;
-  --lk-fg: #151311;
-  --lk-muted: rgba(21, 19, 17, 0.55);
-  --lk-muted-strong: rgba(21, 19, 17, 0.76);
-  --lk-line: rgba(21, 19, 17, 0.14);
-  --lk-surface: #e8e2d6;
-  --lk-strong: #151311;
-  --lk-on-strong: #f3efe7;
-  --lk-accent: #d24c26;
-  --lk-display: var(--font-look-b-display);
-  --lk-body: var(--font-look-b-body);
-  --lk-label-font: var(--font-look-b-body);
-  --arc-1: rgba(21, 19, 17, 0.12);
-  --arc-2: rgba(21, 19, 17, 0.22);
-  --arc-3: rgba(21, 19, 17, 0.36);
-  --arc-4: rgba(210, 76, 38, 0.9);
-  --cursor-tone: #151311;
-  --cursor-chip: rgba(243, 239, 231, 0.94);
-}
-.look-b .lk-h1 { font-weight: 400; letter-spacing: -0.02em; line-height: 0.95; }
-.look-b .lk-h2 { font-weight: 400; letter-spacing: -0.015em; line-height: 1; }
-.look-b .lk-h3 { font-family: var(--lk-display); font-weight: 500; letter-spacing: -0.01em; }
-.look-b .lk-label { font-weight: 600; }
-.look-b .lk-btn, .look-b .lk-btn-ghost { border-radius: 0; }
-.look-b .lk-tag { border-bottom: 1px solid var(--lk-line); padding-left: 0 !important; padding-right: 0 !important; }
-.look-b .lk-card { border-radius: 0; }
-.look-b .lk-photo { border-radius: 0; }
-/* the shared parts were made for dark pages: give their white lines and fills a dark tint */
-.look-b [class*="border-white"] { border-color: var(--lk-line) !important; }
-.look-b [class*="bg-white/"] { background-color: rgba(21, 19, 17, 0.06) !important; }
-.look-b .arc-card { border-color: rgba(21, 19, 17, 0.12) !important; }
 
 /* ---------------------------------------------------------------- C · NIGHT (today's, stripped back) */
 .look-c {
@@ -201,4 +170,43 @@ body:has([data-look="c"]) { background: #121010; }
 /* Switcher bar */
 .lk-switch { background: rgba(10, 10, 10, 0.86); color: #f3efe7; backdrop-filter: blur(10px); }
 .lk-switch a[aria-current="page"] { background: #f3efe7; color: #111; }
+
+/* ---------------------------------------------------------------- the loading screen between pages */
+.lk-curtain { background: var(--lk-fg); transform: translateY(100%); visibility: hidden; }
+.lk-curtain[data-state="covering"] {
+  visibility: visible; transform: translateY(0);
+  transition: transform 0.52s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.lk-curtain[data-state="leaving"] {
+  visibility: visible; transform: translateY(-100%);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.1s;
+}
+.lk-curtain-bar > span { transform: translateX(-100%); }
+.lk-curtain[data-state="covering"] .lk-curtain-bar > span { animation: lk-load 1s ease-in-out infinite; }
+@keyframes lk-load { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* ---------------------------------------------------------------- the full-screen menu */
+.lk-menu {
+  background: var(--lk-bg); opacity: 0; visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.lk-menu[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
+.lk-menu-item { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.lk-menu[data-open="true"] .lk-menu-item { opacity: 1; transform: none; }
+.lk-menu-btn { border: 1px solid var(--lk-line); color: var(--lk-fg); background: var(--lk-bg); transition: border-color 0.25s ease; }
+.lk-menu-btn:hover { border-color: var(--lk-fg); }
+.look-a .lk-menu-btn { border-radius: 4px; }
+.look-c .lk-menu-btn { border-radius: 999px; }
+
+/* ---------------------------------------------------------------- entrances and hovers */
+.lk-rise { animation: lk-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes lk-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.lk-lift { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
+.lk-lift:hover { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-rise { animation: none; }
+  .lk-menu-item { transition: none; opacity: 1; transform: none; }
+  .lk-curtain { display: none; }
+}
 }
