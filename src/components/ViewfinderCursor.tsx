@@ -63,7 +63,8 @@ function start() {
     position: "fixed",
     inset: "0",
     pointerEvents: "none",
-    zIndex: "60",
+    // Above the header (85) and the menu (80), below the loading screen between pages (95).
+    zIndex: "90",
     opacity: "0",
     transition: "opacity 180ms ease",
   });
