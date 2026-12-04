@@ -1,4 +1,4 @@
-import { faqs, faqSets, pressOffer, siteConfig, type FaqItem } from "@/lib/data";
+import { faqs, faqSets, firstProjectsOffer, pressOffer, serviceFamilies, siteConfig, type FaqItem } from "@/lib/data";
 
 // Services, FAQ groups and page names for the site. Pages and blocks read from here.
 
@@ -28,7 +28,20 @@ export type Service = {
   notes: string[];
   feature?: "presskit" | "photos" | "sites" | "reels" | "concepts" | "lanes";
   faq: FaqItem[];
+  /** Where the price starts, shown on the service page only. Leave out for "quoted per project".
+   *  `fixed` is for one set price (no "exact price after a call" line). */
+  price?: { from: string; detail: string; fixed?: boolean };
 };
+
+// Prices come from the price lists in data.ts, so a change there shows here too.
+const priceOf = (family: string, variant: string) => {
+  const found = serviceFamilies.find((f) => f.slug === family)?.variants.find((v) => v.name === variant);
+  if (!found) throw new Error(`No price for ${family} / ${variant}`);
+  return found.price;
+};
+const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const places = firstProjectsOffer.placesOpen;
+const placesWord = places ? (NUMBER_WORDS[places] ?? String(places)) : "";
 
 const q = (question: string): FaqItem => {
   const all = [...faqSets.general, ...faqSets.creative, ...faqSets.local, ...EXTRA_FAQS];
@@ -98,6 +111,13 @@ export const SERVICES: Service[] = [
     ],
     feature: "lanes",
     faq: [q("Do you shoot video as well as photos?"), q("Who owns the photos?"), q("How do payments work?")],
+    ...(firstProjectsOffer.price && {
+      price: {
+        from: `First projects ${firstProjectsOffer.price}`,
+        detail: `One introductory price for any of the three first projects below${places ? `, with ${placesWord} places` : ""}.`,
+        fixed: true,
+      },
+    }),
   },
   {
     slug: "pr",
@@ -111,6 +131,13 @@ export const SERVICES: Service[] = [
     notes: pressOffer.notIncluded,
     feature: "presskit",
     faq: [q("Will you get me press coverage or bookings?"), q("Are you my agent or manager?"), q("How quickly will I hear back?")],
+    ...(pressOffer.price && {
+      price: {
+        from: `Press kit pack ${pressOffer.price}`,
+        detail: "One fixed price for the press kit, the researched contact list and five pitch drafts.",
+        fixed: true,
+      },
+    }),
   },
   {
     slug: "photography",
@@ -160,6 +187,10 @@ export const SERVICES: Service[] = [
     ],
     notes: ["You own the site and everything in it.", "No promises about leads or Google rankings."],
     feature: "sites",
+    price: {
+      from: `From ${priceOf("web", "Business website")}`,
+      detail: `For a new business website. Redesigns from ${priceOf("web", "Website redesign")}, and care plans from ${priceOf("web", "Website care plan")} a month.`,
+    },
     faq: [
       q("How long does a website take?"),
       q("Can you write the words for my website?"),
@@ -186,6 +217,10 @@ export const SERVICES: Service[] = [
     notes: ["View counts are shown as the platform shows them, with the date. Views are views, not sales."],
     feature: "reels",
     faq: [q("Do you shoot video as well as photos?"), q("Can you take photos of my business too?")],
+    price: {
+      from: `From ${priceOf("social", "Social media management")} a month`,
+      detail: "For running up to three social channels: the plan, the posts, scheduling and reporting.",
+    },
   },
   {
     slug: "ads",

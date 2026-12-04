@@ -19,7 +19,7 @@ import {
   WorkRows,
 } from "@/components/site/blocks";
 import { callHref, SERVICES, SIDES } from "@/components/site/site";
-import { projects } from "@/lib/data";
+import { christmasOffer, isChristmasOfferActive, projects } from "@/lib/data";
 
 export const dynamicParams = false;
 
@@ -104,6 +104,26 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
                 The {side.id === "creative" ? "creative" : "local business"} side
               </Link>
             )}
+            <div className="lk-rule mt-10 pt-6">
+              <p className="lk-label">Price</p>
+              {s.price ? (
+                <>
+                  <p className="lk-h2 mt-4 text-4xl md:text-[2.75rem]">{s.price.from}</p>
+                  <p className="lk-body mt-3 text-[15px]">{s.price.detail}</p>
+                </>
+              ) : (
+                <p className="lk-h3 mt-4 text-2xl">Quoted per project</p>
+              )}
+              <p className="lk-body mt-3 text-[15px]">
+                {s.price?.fixed ? "Scope and timing are agreed in writing first." : "Your exact price comes in writing after a short call."}
+              </p>
+              {s.price && isChristmasOfferActive() && (
+                <p className="lk-body mt-4 flex items-start gap-2.5 text-[15px] !text-[var(--lk-fg)]">
+                  <span className="lk-dot mt-[0.5em] shrink-0" aria-hidden="true" />
+                  {christmasOffer.short}, if you book by {christmasOffer.endsLabel}.
+                </p>
+              )}
+            </div>
           </RevealOnScroll>
           <div className="md:col-span-8">
             <p className="lk-label">What&rsquo;s included</p>

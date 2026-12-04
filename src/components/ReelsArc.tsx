@@ -16,8 +16,10 @@ import type { ProjectVideo } from "@/lib/data";
 //
 // Only the Reel you are on ever loads any video, so the page stays light. Positions are written
 // straight to the elements every frame (not through React state), which keeps it smooth.
-// Kept light for phones: the rainbow is one small SVG (not huge circles with a mask), and the
-// cards use plain rounded corners and small shadows instead of clipping and big blurs.
+// Kept light for phones: the rainbow is one small SVG (not huge circles with a mask), the cards
+// use plain rounded corners and no shadows on touch screens, the fan follows a finger directly
+// (no easing while dragging), styles are only written when they change, and the caption only
+// updates once a swipe ends.
 
 // The rainbow, outside in: sage, cream, soft ember, ember. Each fades out towards the edges.
 const ARC_COLOURS = [
@@ -87,6 +89,8 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
       dragging: false,
       touched: false, // true once a person has moved the fan themselves
     };
+    // What each card last had written, so unchanged styles are not written again every frame.
+    const last = Array.from({ length: count }, () => ({ z: "", opacity: "", events: "", dim: "" }));
 
     const paint = () => {
       for (let i = 0; i < count; i++) {
@@ -104,12 +108,17 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
         const y = g.pivotY - radius * Math.cos(place);
         const scale = 1.05 - 0.11 * Math.min(1, far) + 0.08 * lift;
         card.style.transform = `translate3d(${(x - g.cardW / 2).toFixed(1)}px, ${(y - g.cardH / 2).toFixed(1)}px, 0) rotate(${tilt.toFixed(4)}rad) scale(${scale.toFixed(3)})`;
-        card.style.zIndex = String(lift > 0.4 ? 70 : 50 - Math.round(far * 10));
+        const was = last[i];
+        const z = String(lift > 0.4 ? 70 : 50 - Math.round(far * 10));
+        if (z !== was.z) card.style.zIndex = was.z = z;
         const hidden = far > 2.6;
-        card.style.opacity = hidden ? "0" : "1";
-        card.style.pointerEvents = hidden ? "none" : "auto";
+        const opacity = hidden ? "0" : "1";
+        if (opacity !== was.opacity) card.style.opacity = was.opacity = opacity;
+        const events = hidden ? "none" : "auto";
+        if (events !== was.events) card.style.pointerEvents = was.events = events;
         const dim = dimRefs.current[i];
-        if (dim) dim.style.opacity = (Math.min(0.6, far * 0.5) * (1 - lift)).toFixed(2);
+        const shade = (Math.min(0.6, far * 0.5) * (1 - lift)).toFixed(2);
+        if (dim && shade !== was.dim) dim.style.opacity = was.dim = shade;
         const tick = tickRefs.current[i];
         if (tick) {
           const a = d * g.step;
@@ -137,7 +146,8 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
       let busy = false;
 
       const diff = m.target - m.focus;
-      m.focus = reduced || Math.abs(diff) < 0.002 ? m.target : m.focus + diff * 0.14;
+      // a finger drags the fan directly; otherwise it glides to where it is going
+      m.focus = reduced || m.dragging || Math.abs(diff) < 0.002 ? m.target : m.focus + diff * (mouseLike ? 0.14 : 0.2);
       if (m.focus !== m.target) busy = true;
 
       for (let i = 0; i < count; i++) {
@@ -156,7 +166,7 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
       paint();
 
       const nearest = clamp(Math.round(m.focus), 0, count - 1);
-      if (nearest !== m.shown) {
+      if (nearest !== m.shown && !m.dragging) {
         m.shown = nearest;
         setFront(nearest);
         if (m.playing !== null && m.playing !== nearest) {
@@ -269,7 +279,11 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
       m.dragX = event.clientX;
       m.dragFrom = m.target;
       dragged.current = false;
-      stage.setPointerCapture?.(event.pointerId);
+      try {
+        stage.setPointerCapture?.(event.pointerId);
+      } catch {
+        // the pointer has already gone; dragging still works without capture
+      }
     };
     const onUp = (event: PointerEvent) => {
       if (event.pointerType === "mouse" || !m.dragging) return;
@@ -455,7 +469,7 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
         <span
           ref={thumbRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-[80] h-4 w-4 rounded-full border-2 border-signal bg-cream shadow-[0_0_14px_rgba(240,114,74,0.7)]"
+          className="pointer-events-none absolute left-0 top-0 z-[80] h-4 w-4 rounded-full border-2 border-signal bg-cream shadow-[0_0_14px_rgba(240,114,74,0.7)] [@media(hover:none)]:shadow-none"
         />
 
         {videos.map((video, i) => {
@@ -468,7 +482,7 @@ export default function ReelsArc({ videos, label }: { videos: ProjectVideo[]; la
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="arc-card absolute left-0 top-0 rounded-[1.1rem] border border-white/15 bg-ink shadow-[0_14px_26px_-16px_rgba(0,0,0,0.85)] will-change-transform"
+              className="arc-card absolute left-0 top-0 rounded-[1.1rem] border border-white/15 bg-ink shadow-[0_14px_26px_-16px_rgba(0,0,0,0.85)] will-change-transform [@media(hover:none)]:shadow-none"
             >
               {isPlaying ? (
                 <>

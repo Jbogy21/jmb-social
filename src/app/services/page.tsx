@@ -63,8 +63,8 @@ export default function ServicesPage() {
           </RevealOnScroll>
           <RevealOnScroll className="md:col-span-6 md:col-start-7 md:self-end" delay={90}>
             <p className="lk-body text-[17px]">
-              Every project is different, so the price comes after a short call, in writing, with the scope and the
-              timeline. You pay me directly, and nothing starts until you&rsquo;ve agreed it.
+              Each service page shows where its price starts. Your exact price comes after a short call, in writing, with
+              the scope and the timeline. You pay me directly, and nothing starts until you&rsquo;ve agreed it.
             </p>
             <Link href="/contact" className="lk-link mt-6 inline-block text-sm">Ask for a price</Link>
           </RevealOnScroll>
